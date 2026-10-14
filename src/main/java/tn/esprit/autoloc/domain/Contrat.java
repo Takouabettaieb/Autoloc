@@ -1,0 +1,34 @@
+package tn.esprit.autoloc.domain;
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Contrat {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idContrat;
+
+    private LocalDate dateSignature;
+
+    @Column(precision = 10, scale = 2)
+    private BigDecimal montantTotal;
+
+    // Chargement du contrat => chargement des paiements
+    @OneToMany(mappedBy = "contrat", fetch = FetchType.EAGER)
+    @Builder.Default
+    private List<Paiement> paiements = new ArrayList<>();
+
+    @OneToOne(mappedBy = "contrat")
+    private Reservation reservation;
+}
