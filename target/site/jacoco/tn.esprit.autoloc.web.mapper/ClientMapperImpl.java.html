@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClientMapperImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">autoloc-api</a> &gt; <a href="index.source.html" class="el_package">tn.esprit.autoloc.web.mapper</a> &gt; <span class="el_source">ClientMapperImpl.java</span></div><h1>ClientMapperImpl.java</h1><pre class="source lang-java linenums">package tn.esprit.autoloc.web.mapper;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.web.dto.ClientResponse;
+
+@Generated(
+    value = &quot;org.mapstruct.ap.MappingProcessor&quot;,
+    date = &quot;2026-12-30T12:02:41+0100&quot;,
+    comments = &quot;version: 1.6.3, compiler: javac, environment: Java 17.0.18 (Microsoft)&quot;
+)
+@Component
+<span class="fc" id="L17">public class ClientMapperImpl implements ClientMapper {</span>
+
+    @Override
+    public ClientResponse toResponse(Client client) {
+<span class="nc bnc" id="L21" title="All 2 branches missed.">        if ( client == null ) {</span>
+<span class="nc" id="L22">            return null;</span>
+        }
+
+<span class="nc" id="L25">        Long idClient = null;</span>
+<span class="nc" id="L26">        String nom = null;</span>
+<span class="nc" id="L27">        String prenom = null;</span>
+<span class="nc" id="L28">        String email = null;</span>
+<span class="nc" id="L29">        String telephone = null;</span>
+<span class="nc" id="L30">        String numPermis = null;</span>
+<span class="nc" id="L31">        LocalDate dateInscription = null;</span>
+
+<span class="nc" id="L33">        idClient = client.getIdClient();</span>
+<span class="nc" id="L34">        nom = client.getNom();</span>
+<span class="nc" id="L35">        prenom = client.getPrenom();</span>
+<span class="nc" id="L36">        email = client.getEmail();</span>
+<span class="nc" id="L37">        telephone = client.getTelephone();</span>
+<span class="nc" id="L38">        numPermis = client.getNumPermis();</span>
+<span class="nc" id="L39">        dateInscription = client.getDateInscription();</span>
+
+<span class="nc" id="L41">        ClientResponse clientResponse = new ClientResponse( idClient, nom, prenom, email, telephone, numPermis, dateInscription );</span>
+
+<span class="nc" id="L43">        return clientResponse;</span>
+    }
+
+    @Override
+    public List&lt;ClientResponse&gt; toResponseList(List&lt;Client&gt; clients) {
+<span class="nc bnc" id="L48" title="All 2 branches missed.">        if ( clients == null ) {</span>
+<span class="nc" id="L49">            return null;</span>
+        }
+
+<span class="nc" id="L52">        List&lt;ClientResponse&gt; list = new ArrayList&lt;ClientResponse&gt;( clients.size() );</span>
+<span class="nc bnc" id="L53" title="All 2 branches missed.">        for ( Client client : clients ) {</span>
+<span class="nc" id="L54">            list.add( toResponse( client ) );</span>
+<span class="nc" id="L55">        }</span>
+
+<span class="nc" id="L57">        return list;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AgenceServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">autoloc-api</a> &gt; <a href="index.source.html" class="el_package">tn.esprit.autoloc.service</a> &gt; <span class="el_source">AgenceServiceImpl.java</span></div><h1>AgenceServiceImpl.java</h1><pre class="source lang-java linenums">package tn.esprit.autoloc.service;
+
+import org.springframework.context.annotation.Primary;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.Utils;
+import tn.esprit.autoloc.calcul.VehiculeOffre;
+import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.Employe;
+import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.exception.MultipleChoicesException;
+import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.io.AgenceReporterFactory;
+import tn.esprit.autoloc.io.IAgenceReporter;
+import tn.esprit.autoloc.io.ReportBehavior;
+import tn.esprit.autoloc.io.ReportType;
+import tn.esprit.autoloc.repository.AgenceEffectifDto;
+import tn.esprit.autoloc.repository.AgenceVehiculesDto;
+import tn.esprit.autoloc.repository.IAgenceRepository;
+
+import java.util.List;
+import java.util.Locale;
+
+@Service
+@Primary
+public class AgenceServiceImpl extends GenericServiceImpl&lt;Agence, Long&gt;
+        implements IAgenceService, IAgenceSimulationService, IAgenceEmployeService, IAgenceRechercheService {
+
+    private final IAgenceRepository agenceRepository;
+    private final IVehiculeService vehiculeService;
+    private final IEmployeService employeService;
+
+    public AgenceServiceImpl(IAgenceRepository repository,
+                             IVehiculeService vehiculeService,
+                             IEmployeService employeService) {
+<span class="fc" id="L36">        super(repository);</span>
+<span class="fc" id="L37">        this.agenceRepository = repository;</span>
+<span class="fc" id="L38">        this.vehiculeService = vehiculeService;</span>
+<span class="fc" id="L39">        this.employeService = employeService;</span>
+<span class="fc" id="L40">    }</span>
+
+    @Override
+    protected String getEntityName() {
+<span class="fc" id="L44">        return &quot;Agence&quot;;</span>
+    }
+
+    @Override
+    protected Long getId(Agence entity) {
+<span class="fc" id="L49">        return entity.getIdAgence();</span>
+    }
+
+    @Override
+    protected void setFields(Agence source, Agence target) {
+<span class="fc" id="L54">        target.setNom(source.getNom());</span>
+<span class="fc" id="L55">        target.setVille(source.getVille());</span>
+<span class="fc" id="L56">        target.setAdresse(source.getAdresse());</span>
+<span class="fc" id="L57">        target.setTelephone(source.getTelephone());</span>
+<span class="fc" id="L58">    }</span>
+
+    @Override
+    public boolean check(Agence e, boolean isNew) {
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        return e != null</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">                &amp;&amp; Utils.isNotEmpty(e.getNom())</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">                &amp;&amp; Utils.isNotEmpty(e.getVille())</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">                &amp;&amp; Utils.isNotEmpty(e.getAdresse());</span>
+    }
+
+    @Override
+    public boolean hasVehicules(Long id) {
+<span class="pc bpc" id="L70" title="1 of 2 branches missed.">        return !findById(id).getVehicules().isEmpty();</span>
+    }
+
+    // ---------- Chapitre 8 : simulation ----------
+
+    @Override
+    @ReportBehavior(type = ReportType.STRING)
+    public String simuler(Long idAgence, int nbJours, VehiculeOffre offre) {
+<span class="fc" id="L78">        Agence agence = findById(idAgence);</span>
+<span class="fc" id="L79">        double total = 0;</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">        for (Vehicule vehicule : agence.getVehicules()) {</span>
+<span class="fc" id="L81">            total += vehiculeService.calculTarif(vehicule, nbJours, offre);</span>
+<span class="fc" id="L82">        }</span>
+<span class="fc" id="L83">        String entete = &quot;Agence #&quot; + agence.getIdAgence()</span>
+<span class="fc" id="L84">                + &quot; - &quot; + agence.getNom()</span>
+<span class="fc" id="L85">                + &quot; - Tel : &quot; + agence.getTelephone()</span>
+                + &quot;\nSimulation : &quot; + nbJours + &quot; jour(s), offre &quot; + offre;
+<span class="fc" id="L87">        IAgenceReporter reporter = AgenceReporterFactory.createReport(this);</span>
+<span class="fc" id="L88">        reporter.putHeader(entete);</span>
+<span class="fc" id="L89">        reporter.putTarif(&quot;\nTotal des tarifs : &quot; + String.format(Locale.US, &quot;%.2f&quot;, total) + &quot; TND&quot;);</span>
+<span class="fc" id="L90">        return reporter.getString();</span>
+    }
+
+    // ---------- Chapitre 9 : agence + employes ----------
+
+    @Override
+    // @Transactional   // &lt;-- A decommenter a l'etape 17 pour corriger l'incoherence
+    public Agence updateAvecEmployes(Long idAgence, Agence agence) {
+<span class="fc" id="L98">        Agence updated = update(idAgence, agence);                 // 1. mise a jour de l'agence</span>
+<span class="fc bfc" id="L99" title="All 2 branches covered.">        for (Employe employe : agence.getEmployes()) {</span>
+<span class="fc" id="L100">            updated.addEmploye(employe);                           // symetrie agence &lt;-&gt; employe</span>
+<span class="fc" id="L101">            employeService.create(employe);                        // 2. insertion via le service des employes</span>
+<span class="fc" id="L102">        }</span>
+<span class="fc" id="L103">        updated.setEffectif(agence.getEmployes().size());          // 3. mise a jour de l'effectif</span>
+<span class="fc" id="L104">        return repository.save(updated);</span>
+    }
+
+    // ---------- Chapitre 12 : rapport periodique ----------
+
+    @Override
+    @Scheduled(fixedRate = 15_000)   // toutes les 15 secondes
+    @ReportBehavior(type = ReportType.LOGGER)
+    public void controlerEffectif() {
+<span class="fc" id="L113">        IAgenceReporter reporter = AgenceReporterFactory.createReport(this);</span>
+<span class="fc" id="L114">        reporter.putHeader(&quot;Controle de l'effectif des agences&quot;);</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">        for (AgenceEffectifDto agence : agenceRepository.findAllWithNbEmployes()) {</span>
+<span class="fc bfc" id="L116" title="All 2 branches covered.">            if (!agence.estCoherent()) {</span>
+<span class="fc" id="L117">                reporter.putEffectif(agence.messageIncoherence());</span>
+            }
+<span class="fc" id="L119">        }</span>
+<span class="fc" id="L120">    }</span>
+
+    // ---------- Chapitre 11 : recherches ----------
+
+    @Override
+    public Agence findByNom(String nom) {
+<span class="fc" id="L126">        List&lt;Agence&gt; agences = agenceRepository.findByNom(nom);</span>
+<span class="fc bfc" id="L127" title="All 2 branches covered.">        if (agences.isEmpty()) {</span>
+<span class="fc" id="L128">            throw new ResourceNotFoundException(getEntityName(), &quot;nom&quot;, nom);</span>
+        }
+<span class="fc bfc" id="L130" title="All 2 branches covered.">        if (agences.size() &gt; 1) {</span>
+<span class="fc" id="L131">            throw new MultipleChoicesException(getEntityName(), &quot;nom&quot;, nom, agences.size());</span>
+        }
+<span class="fc" id="L133">        return agences.get(0);</span>
+    }
+
+    @Override
+    public List&lt;Agence&gt; findByAdresse(String partieAdresse) {
+<span class="fc" id="L138">        return agenceRepository.findByAdresseContainingIgnoreCase(partieAdresse);</span>
+    }
+
+    @Override
+    public List&lt;AgenceVehiculesDto&gt; findAllWithNbVehicules() {
+<span class="fc" id="L143">        return agenceRepository.findAllWithNbVehicules();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

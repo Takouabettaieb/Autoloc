@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="tn.esprit.autoloc.AgenceRepositoryTest" time="0.125" tests="7" errors="0" skipped="7" failures="0" flakes="0">
+  <properties/>
+  <testcase name="fullAddAgence" classname="tn.esprit.autoloc.AgenceRepositoryTest" time="0.0">
+    <skipped message="Ancien atelier (depot Agence) : desactive, necessite MySQL"/>
+  </testcase>
+  <testcase name="loadSortedAgences" classname="tn.esprit.autoloc.AgenceRepositoryTest" time="0.0">
+    <skipped message="Ancien atelier (depot Agence) : desactive, necessite MySQL"/>
+  </testcase>
+  <testcase name="basicLoadAgence" classname="tn.esprit.autoloc.AgenceRepositoryTest" time="0.0">
+    <skipped message="Ancien atelier (depot Agence) : desactive, necessite MySQL"/>
+  </testcase>
+  <testcase name="basicAddAgence" classname="tn.esprit.autoloc.AgenceRepositoryTest" time="0.0">
+    <skipped message="Ancien atelier (depot Agence) : desactive, necessite MySQL"/>
+  </testcase>
+  <testcase name="loadPagedAgences" classname="tn.esprit.autoloc.AgenceRepositoryTest" time="0.0">
+    <skipped message="Ancien atelier (depot Agence) : desactive, necessite MySQL"/>
+  </testcase>
+  <testcase name="createAgence" classname="tn.esprit.autoloc.AgenceRepositoryTest" time="0.0">
+    <skipped message="Ancien atelier (depot Agence) : desactive, necessite MySQL"/>
+  </testcase>
+  <testcase name="fullLoadAgence" classname="tn.esprit.autoloc.AgenceRepositoryTest" time="0.0">
+    <skipped message="Ancien atelier (depot Agence) : desactive, necessite MySQL"/>
+  </testcase>
+</testsuite>

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VehiculeServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">autoloc-api</a> &gt; <a href="index.source.html" class="el_package">tn.esprit.autoloc.service</a> &gt; <span class="el_source">VehiculeServiceImpl.java</span></div><h1>VehiculeServiceImpl.java</h1><pre class="source lang-java linenums">package tn.esprit.autoloc.service;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.Utils;
+import tn.esprit.autoloc.calcul.IOffreStrategy;
+import tn.esprit.autoloc.calcul.VehiculeOffre;
+import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.CategorieVehicule;
+import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.StatutVehicule;
+import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.exception.BusinessException;
+import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.repository.IAgenceRepository;
+import tn.esprit.autoloc.repository.IEquipementRepository;
+import tn.esprit.autoloc.repository.IVehiculeRepository;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Map;
+
+@Service
+public class VehiculeServiceImpl extends GenericServiceImpl&lt;Vehicule, Long&gt; implements IVehiculeService {
+
+    static final String PREFIXE_DEFAUT = &quot;DEF&quot;;
+<span class="fc" id="L30">    static final BigDecimal TARIF_DEFAUT = new BigDecimal(&quot;50.00&quot;);</span>
+<span class="fc" id="L31">    private static final ZoneId ZONE = ZoneId.of(&quot;Africa/Tunis&quot;);</span>
+<span class="fc" id="L32">    private static final DateTimeFormatter FORMAT_DATE = DateTimeFormatter.ofPattern(&quot;yyyyMMddHHmmss&quot;);</span>
+
+    private final IVehiculeRepository vehiculeRepository;
+    private final IAgenceRepository agenceRepository;
+    private final IEquipementRepository equipementRepository;
+    // Spring injecte tous les beans IOffreStrategy : cle = nom du bean (standard, weekend, longueDuree)
+    private final Map&lt;String, IOffreStrategy&gt; strategies;
+
+    public VehiculeServiceImpl(IVehiculeRepository repository,
+                               IAgenceRepository agenceRepository,
+                               IEquipementRepository equipementRepository,
+                               Map&lt;String, IOffreStrategy&gt; strategies) {
+<span class="fc" id="L44">        super(repository);</span>
+<span class="fc" id="L45">        this.vehiculeRepository = repository;</span>
+<span class="fc" id="L46">        this.agenceRepository = agenceRepository;</span>
+<span class="fc" id="L47">        this.equipementRepository = equipementRepository;</span>
+<span class="fc" id="L48">        this.strategies = strategies;</span>
+<span class="fc" id="L49">    }</span>
+
+    @Override
+    protected String getEntityName() {
+<span class="fc" id="L53">        return &quot;Vehicule&quot;;</span>
+    }
+
+    @Override
+    protected Long getId(Vehicule entity) {
+<span class="fc" id="L58">        return entity.getIdVehicule();</span>
+    }
+
+    @Override
+    protected void setFields(Vehicule source, Vehicule target) {
+<span class="fc" id="L63">        target.setImmatriculation(source.getImmatriculation());</span>
+<span class="fc" id="L64">        target.setMarque(source.getMarque());</span>
+<span class="fc" id="L65">        target.setModele(source.getModele());</span>
+<span class="fc" id="L66">        target.setCategorie(source.getCategorie());</span>
+<span class="fc" id="L67">        target.setTarifJournalier(source.getTarifJournalier());</span>
+<span class="fc" id="L68">        target.setStatut(source.getStatut());</span>
+<span class="fc" id="L69">        target.setAgence(source.getAgence());</span>
+<span class="fc" id="L70">    }</span>
+
+    @Override
+    public boolean check(Vehicule e, boolean isNew) {
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        return e != null</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">                &amp;&amp; Utils.isNotEmpty(e.getImmatriculation())</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">                &amp;&amp; Utils.isNotEmpty(e.getMarque())</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">                &amp;&amp; Utils.isNotEmpty(e.getModele())</span>
+<span class="fc bfc" id="L78" title="All 2 branches covered.">                &amp;&amp; e.getCategorie() != null</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">                &amp;&amp; e.getStatut() != null</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">                &amp;&amp; e.getTarifJournalier() != null</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">                &amp;&amp; e.getTarifJournalier().signum() &gt; 0;</span>
+    }
+
+    // ---------- Chapitre 8 : tarification ----------
+
+    @Override
+    public double calculTarif(Vehicule vehicule, int nbJours, VehiculeOffre offre) {
+<span class="fc bfc" id="L88" title="All 2 branches covered.">        if (nbJours &lt;= 0) {</span>
+<span class="fc" id="L89">            throw new BusinessException(&quot;Le nombre de jours doit etre positif&quot;);</span>
+        }
+<span class="fc" id="L91">        IOffreStrategy strategy = strategies.get(offre.getBeanName());</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">        if (strategy == null) {</span>
+<span class="fc" id="L93">            throw new BusinessException(&quot;Offre non supportee : &quot; + offre);</span>
+        }
+<span class="fc" id="L95">        return strategy.calculer(vehicule.getTarifJournalier().doubleValue(), nbJours);</span>
+    }
+
+    // ---------- Chapitre 9 : affectation / desaffectation ----------
+
+    @Override
+    @Transactional
+    public Vehicule desaffecter(Long idVehicule) {
+<span class="fc" id="L103">        Vehicule vehicule = findById(idVehicule);</span>
+<span class="fc" id="L104">        vehicule.setAgence(null);</span>
+<span class="fc" id="L105">        return vehicule;</span>
+    }
+
+    @Override
+    @Transactional
+    public Vehicule affecterAgence(Long idVehicule, Long idAgence) {
+<span class="fc" id="L111">        Vehicule vehicule = findById(idVehicule);</span>
+<span class="fc" id="L112">        Agence agence = agenceRepository.findById(idAgence)</span>
+<span class="fc" id="L113">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Agence introuvable : &quot; + idAgence));</span>
+<span class="fc" id="L114">        vehicule.setAgence(agence);</span>
+<span class="fc" id="L115">        return vehicule;</span>
+    }
+
+    @Override
+    @Transactional
+    public Vehicule affecterEquipement(Long idVehicule, Long idEquipement) {
+<span class="fc" id="L121">        Vehicule vehicule = findById(idVehicule);</span>
+<span class="fc" id="L122">        Equipement equipement = equipementRepository.findById(idEquipement)</span>
+<span class="fc" id="L123">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Equipement introuvable : &quot; + idEquipement));</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">        if (!equipement.getVehicules().contains(vehicule)) {</span>
+<span class="fc" id="L125">            equipement.getVehicules().add(vehicule);     // cote proprietaire (table de jointure)</span>
+<span class="fc" id="L126">            vehicule.getEquipements().add(equipement);   // cote inverse (coherence en memoire)</span>
+        }
+<span class="fc" id="L128">        return vehicule;</span>
+    }
+
+    // ---------- Chapitre 11 : JPA Keywords ----------
+
+    @Override
+    public List&lt;Vehicule&gt; findByTarifMin(BigDecimal tarifMin) {
+<span class="fc" id="L135">        return vehiculeRepository.findByTarifJournalierGreaterThanEqualOrderByTarifJournalierDesc(tarifMin);</span>
+    }
+
+    // ---------- Chapitre 11 : JPQL ----------
+
+    @Override
+    public Vehicule findByImmatriculation(String immatriculation) {
+<span class="fc" id="L142">        return vehiculeRepository.rechercherParImmatriculation(immatriculation)</span>
+<span class="fc" id="L143">                .orElseThrow(() -&gt; new ResourceNotFoundException(getEntityName(), &quot;immatriculation&quot;, immatriculation));</span>
+    }
+
+    @Override
+    public List&lt;Vehicule&gt; findByEffectifAgenceMin(int effectifMin) {
+<span class="fc" id="L148">        return vehiculeRepository.rechercherParEffectifAgenceMin(effectifMin);</span>
+    }
+
+    @Override
+    public List&lt;String&gt; findAllMarques() {
+<span class="fc" id="L153">        return vehiculeRepository.findAllMarques();</span>
+    }
+
+    @Override
+    public List&lt;Vehicule&gt; findTarifSuperieurMoyenne() {
+<span class="fc" id="L158">        return vehiculeRepository.rechercherTarifSuperieurMoyenne();</span>
+    }
+
+    @Override
+    public Vehicule ajouterVehiculeParDefaut() {
+        // ex. DEF20261209143005 : la date et l'heure en cours rendent l'immatriculation unique
+<span class="fc" id="L164">        String immatriculation = PREFIXE_DEFAUT + LocalDateTime.now(ZONE).format(FORMAT_DATE);</span>
+<span class="fc" id="L165">        Vehicule vehicule = Vehicule.builder()</span>
+<span class="fc" id="L166">                .immatriculation(immatriculation)</span>
+<span class="fc" id="L167">                .marque(&quot;Defaut&quot;)</span>
+<span class="fc" id="L168">                .modele(&quot;Standard&quot;)</span>
+<span class="fc" id="L169">                .categorie(CategorieVehicule.CITADINE)</span>
+<span class="fc" id="L170">                .tarifJournalier(TARIF_DEFAUT)</span>
+<span class="fc" id="L171">                .statut(StatutVehicule.DISPONIBLE)</span>
+<span class="fc" id="L172">                .build();</span>
+<span class="fc" id="L173">        return create(vehicule);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

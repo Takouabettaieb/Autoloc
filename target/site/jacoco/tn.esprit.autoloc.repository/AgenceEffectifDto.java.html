@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AgenceEffectifDto.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">autoloc-api</a> &gt; <a href="index.source.html" class="el_package">tn.esprit.autoloc.repository</a> &gt; <span class="el_source">AgenceEffectifDto.java</span></div><h1>AgenceEffectifDto.java</h1><pre class="source lang-java linenums">package tn.esprit.autoloc.repository;
+
+/**
+ * Chapitre 12 : projection d'une agence avec son effectif declare
+ * et le nombre reel d'employes rattaches.
+ */
+<span class="fc" id="L7">public record AgenceEffectifDto(</span>
+        Long idAgence,
+        String nom,
+        int effectif,
+        long nbEmployes
+) {
+
+    /** L'effectif declare correspond-il au nombre reel d'employes ? */
+    public boolean estCoherent() {
+<span class="fc bfc" id="L16" title="All 2 branches covered.">        return effectif == nbEmployes;</span>
+    }
+
+    /** Message decrivant l'incoherence (a utiliser quand {@link #estCoherent()} est faux). */
+    public String messageIncoherence() {
+<span class="fc" id="L21">        return &quot;\nIncoherence - Agence #&quot; + idAgence + &quot; (&quot; + nom + &quot;) : effectif = &quot;</span>
+                + effectif + &quot;, nombre d'employes = &quot; + nbEmployes;
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

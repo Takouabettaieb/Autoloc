@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.754 s -- in tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest

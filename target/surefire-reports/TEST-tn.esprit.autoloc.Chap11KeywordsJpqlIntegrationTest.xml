@@ -1,0 +1,1503 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="7.754" tests="14" errors="0" skipped="0" failures="0" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Users\HP\Downloads\autoloc-api\autoloc-api\target\test-classes;C:\Users\HP\Downloads\autoloc-api\autoloc-api\target\classes;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\4.1.1\spring-boot-starter-data-jpa-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter\4.1.1\spring-boot-starter-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-logging\4.1.1\spring-boot-starter-logging-4.1.1.jar;C:\Users\HP\.m2\repository\ch\qos\logback\logback-classic\1.5.38\logback-classic-1.5.38.jar;C:\Users\HP\.m2\repository\ch\qos\logback\logback-core\1.5.38\logback-core-1.5.38.jar;C:\Users\HP\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.25.5\log4j-to-slf4j-2.25.5.jar;C:\Users\HP\.m2\repository\org\apache\logging\log4j\log4j-api\2.25.5\log4j-api-2.25.5.jar;C:\Users\HP\.m2\repository\org\slf4j\jul-to-slf4j\2.0.18\jul-to-slf4j-2.0.18.jar;C:\Users\HP\.m2\repository\jakarta\annotation\jakarta.annotation-api\3.0.0\jakarta.annotation-api-3.0.0.jar;C:\Users\HP\.m2\repository\org\yaml\snakeyaml\2.6\snakeyaml-2.6.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\4.1.1\spring-boot-starter-jdbc-4.1.1.jar;C:\Users\HP\.m2\repository\com\zaxxer\HikariCP\7.0.2\HikariCP-7.0.2.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-data-jpa\4.1.1\spring-boot-data-jpa-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-data-commons\4.1.1\spring-boot-data-commons-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-persistence\4.1.1\spring-boot-persistence-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\data\spring-data-commons\4.1.1\spring-data-commons-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-hibernate\4.1.1\spring-boot-hibernate-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-jpa\4.1.1\spring-boot-jpa-4.1.1.jar;C:\Users\HP\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.2.0\jakarta.persistence-api-3.2.0.jar;C:\Users\HP\.m2\repository\org\hibernate\orm\hibernate-core\7.4.5.Final\hibernate-core-7.4.5.Final.jar;C:\Users\HP\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\HP\.m2\repository\org\hibernate\models\hibernate-models\1.1.1\hibernate-models-1.1.1.jar;C:\Users\HP\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.9\jaxb-runtime-4.0.9.jar;C:\Users\HP\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.9\jaxb-core-4.0.9.jar;C:\Users\HP\.m2\repository\org\eclipse\angus\angus-activation\2.0.3\angus-activation-2.0.3.jar;C:\Users\HP\.m2\repository\org\glassfish\jaxb\txw2\4.0.9\txw2-4.0.9.jar;C:\Users\HP\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\HP\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-orm\7.0.9\spring-orm-7.0.9.jar;C:\Users\HP\.m2\repository\org\springframework\data\spring-data-jpa\4.1.1\spring-data-jpa-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-tx\7.0.9\spring-tx-7.0.9.jar;C:\Users\HP\.m2\repository\org\antlr\antlr4-runtime\4.13.2\antlr4-runtime-4.13.2.jar;C:\Users\HP\.m2\repository\org\springframework\spring-aspects\7.0.9\spring-aspects-7.0.9.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-jdbc\4.1.1\spring-boot-jdbc-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-sql\4.1.1\spring-boot-sql-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-transaction\4.1.1\spring-boot-transaction-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-jdbc\7.0.9\spring-jdbc-7.0.9.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-validation\4.1.1\spring-boot-starter-validation-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-validation\4.1.1\spring-boot-validation-4.1.1.jar;C:\Users\HP\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\11.0.24\tomcat-embed-el-11.0.24.jar;C:\Users\HP\.m2\repository\org\hibernate\validator\hibernate-validator\9.1.3.Final\hibernate-validator-9.1.3.Final.jar;C:\Users\HP\.m2\repository\jakarta\validation\jakarta.validation-api\3.1.1\jakarta.validation-api-3.1.1.jar;C:\Users\HP\.m2\repository\org\jboss\logging\jboss-logging\3.6.3.Final\jboss-logging-3.6.3.Final.jar;C:\Users\HP\.m2\repository\com\fasterxml\classmate\1.7.3\classmate-1.7.3.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-webmvc\4.1.1\spring-boot-starter-webmvc-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-jackson\4.1.1\spring-boot-starter-jackson-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-jackson\4.1.1\spring-boot-jackson-4.1.1.jar;C:\Users\HP\.m2\repository\tools\jackson\core\jackson-databind\3.1.5\jackson-databind-3.1.5.jar;C:\Users\HP\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar;C:\Users\HP\.m2\repository\tools\jackson\core\jackson-core\3.1.5\jackson-core-3.1.5.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\4.1.1\spring-boot-starter-tomcat-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat-runtime\4.1.1\spring-boot-starter-tomcat-runtime-4.1.1.jar;C:\Users\HP\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\11.0.24\tomcat-embed-core-11.0.24.jar;C:\Users\HP\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\11.0.24\tomcat-embed-websocket-11.0.24.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-tomcat\4.1.1\spring-boot-tomcat-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-http-converter\4.1.1\spring-boot-http-converter-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-web\7.0.9\spring-web-7.0.9.jar;C:\Users\HP\.m2\repository\io\micrometer\micrometer-observation\1.17.1\micrometer-observation-1.17.1.jar;C:\Users\HP\.m2\repository\io\micrometer\micrometer-commons\1.17.1\micrometer-commons-1.17.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-webmvc\4.1.1\spring-boot-webmvc-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-servlet\4.1.1\spring-boot-servlet-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-webmvc\7.0.9\spring-webmvc-7.0.9.jar;C:\Users\HP\.m2\repository\org\springframework\spring-expression\7.0.9\spring-expression-7.0.9.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-aspectj\4.1.1\spring-boot-starter-aspectj-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-aop\7.0.9\spring-aop-7.0.9.jar;C:\Users\HP\.m2\repository\org\springframework\spring-beans\7.0.9\spring-beans-7.0.9.jar;C:\Users\HP\.m2\repository\org\aspectj\aspectjweaver\1.9.25.1\aspectjweaver-1.9.25.1.jar;C:\Users\HP\.m2\repository\org\mapstruct\mapstruct\1.6.3\mapstruct-1.6.3.jar;C:\Users\HP\.m2\repository\org\springdoc\springdoc-openapi-starter-webmvc-ui\3.0.3\springdoc-openapi-starter-webmvc-ui-3.0.3.jar;C:\Users\HP\.m2\repository\org\springdoc\springdoc-openapi-starter-webmvc-api\3.0.3\springdoc-openapi-starter-webmvc-api-3.0.3.jar;C:\Users\HP\.m2\repository\org\springdoc\springdoc-openapi-starter-common\3.0.3\springdoc-openapi-starter-common-3.0.3.jar;C:\Users\HP\.m2\repository\io\swagger\core\v3\swagger-core-jakarta\2.2.47\swagger-core-jakarta-2.2.47.jar;C:\Users\HP\.m2\repository\org\apache\commons\commons-lang3\3.20.0\commons-lang3-3.20.0.jar;C:\Users\HP\.m2\repository\io\swagger\core\v3\swagger-annotations-jakarta\2.2.47\swagger-annotations-jakarta-2.2.47.jar;C:\Users\HP\.m2\repository\io\swagger\core\v3\swagger-models-jakarta\2.2.47\swagger-models-jakarta-2.2.47.jar;C:\Users\HP\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.21.5\jackson-databind-2.21.5.jar;C:\Users\HP\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.21.5\jackson-core-2.21.5.jar;C:\Users\HP\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.21.5\jackson-dataformat-yaml-2.21.5.jar;C:\Users\HP\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.21.5\jackson-datatype-jsr310-2.21.5.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-web-server\4.1.1\spring-boot-web-server-4.1.1.jar;C:\Users\HP\.m2\repository\org\webjars\swagger-ui\5.32.2\swagger-ui-5.32.2.jar;C:\Users\HP\.m2\repository\org\webjars\webjars-locator-lite\1.1.4\webjars-locator-lite-1.1.4.jar;C:\Users\HP\.m2\repository\org\jspecify\jspecify\1.0.1\jspecify-1.0.1.jar;C:\Users\HP\.m2\repository\org\projectlombok\lombok\1.18.46\lombok-1.18.46.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-devtools\4.1.1\spring-boot-devtools-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot\4.1.1\spring-boot-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-context\7.0.9\spring-context-7.0.9.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\4.1.1\spring-boot-autoconfigure-4.1.1.jar;C:\Users\HP\.m2\repository\com\mysql\mysql-connector-j\9.7.0\mysql-connector-j-9.7.0.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-test\4.1.1\spring-boot-starter-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-test\4.1.1\spring-boot-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\4.1.1\spring-boot-test-autoconfigure-4.1.1.jar;C:\Users\HP\.m2\repository\com\jayway\jsonpath\json-path\2.10.0\json-path-2.10.0.jar;C:\Users\HP\.m2\repository\org\slf4j\slf4j-api\2.0.18\slf4j-api-2.0.18.jar;C:\Users\HP\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.5\jakarta.xml.bind-api-4.0.5.jar;C:\Users\HP\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar;C:\Users\HP\.m2\repository\net\minidev\json-smart\2.6.0\json-smart-2.6.0.jar;C:\Users\HP\.m2\repository\net\minidev\accessors-smart\2.6.0\accessors-smart-2.6.0.jar;C:\Users\HP\.m2\repository\org\ow2\asm\asm\9.7.1\asm-9.7.1.jar;C:\Users\HP\.m2\repository\org\assertj\assertj-core\3.27.7\assertj-core-3.27.7.jar;C:\Users\HP\.m2\repository\net\bytebuddy\byte-buddy\1.18.11\byte-buddy-1.18.11.jar;C:\Users\HP\.m2\repository\org\awaitility\awaitility\4.3.0\awaitility-4.3.0.jar;C:\Users\HP\.m2\repository\org\hamcrest\hamcrest\3.0\hamcrest-3.0.jar;C:\Users\HP\.m2\repository\org\junit\jupiter\junit-jupiter\6.0.3\junit-jupiter-6.0.3.jar;C:\Users\HP\.m2\repository\org\junit\jupiter\junit-jupiter-api\6.0.3\junit-jupiter-api-6.0.3.jar;C:\Users\HP\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\HP\.m2\repository\org\junit\platform\junit-platform-commons\6.0.3\junit-platform-commons-6.0.3.jar;C:\Users\HP\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\HP\.m2\repository\org\junit\jupiter\junit-jupiter-params\6.0.3\junit-jupiter-params-6.0.3.jar;C:\Users\HP\.m2\repository\org\junit\jupiter\junit-jupiter-engine\6.0.3\junit-jupiter-engine-6.0.3.jar;C:\Users\HP\.m2\repository\org\junit\platform\junit-platform-engine\6.0.3\junit-platform-engine-6.0.3.jar;C:\Users\HP\.m2\repository\org\mockito\mockito-core\5.23.0\mockito-core-5.23.0.jar;C:\Users\HP\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.11\byte-buddy-agent-1.18.11.jar;C:\Users\HP\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\HP\.m2\repository\org\mockito\mockito-junit-jupiter\5.23.0\mockito-junit-jupiter-5.23.0.jar;C:\Users\HP\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\HP\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-core\7.0.9\spring-core-7.0.9.jar;C:\Users\HP\.m2\repository\commons-logging\commons-logging\1.3.6\commons-logging-1.3.6.jar;C:\Users\HP\.m2\repository\org\springframework\spring-test\7.0.9\spring-test-7.0.9.jar;C:\Users\HP\.m2\repository\org\xmlunit\xmlunit-core\2.11.0\xmlunit-core-2.11.0.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa-test\4.1.1\spring-boot-starter-data-jpa-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc-test\4.1.1\spring-boot-starter-jdbc-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-jdbc-test\4.1.1\spring-boot-jdbc-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-data-jpa-test\4.1.1\spring-boot-data-jpa-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-jpa-test\4.1.1\spring-boot-jpa-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-validation-test\4.1.1\spring-boot-starter-validation-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-webmvc-test\4.1.1\spring-boot-starter-webmvc-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-jackson-test\4.1.1\spring-boot-starter-jackson-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-webmvc-test\4.1.1\spring-boot-webmvc-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-resttestclient\4.1.1\spring-boot-resttestclient-4.1.1.jar;C:\Users\HP\.m2\repository\com\h2database\h2\2.4.240\h2-2.4.240.jar;"/>
+    <property name="java.vm.vendor" value="Microsoft"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://www.microsoft.com"/>
+    <property name="user.timezone" value="Europe/Paris"/>
+    <property name="org.jboss.logging.provider" value="slf4j"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="APPLICATION_NAME" value="autoloc-api"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="FR"/>
+    <property name="sun.boot.library.path" value="C:\Users\HP\.jdks\ms-17.0.18\bin"/>
+    <property name="sun.java.command" value="C:\Users\HP\AppData\Local\Temp\surefire9900073250882749210\surefirebooter-20261230120304312_3.jar C:\Users\HP\AppData\Local\Temp\surefire9900073250882749210 2026-12-30T12-03-03_975-jvmRun1 surefire-20261230120304312_1tmp surefire_0-20261230120304312_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\HP\Downloads\autoloc-api\autoloc-api\target\test-classes;C:\Users\HP\Downloads\autoloc-api\autoloc-api\target\classes;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\4.1.1\spring-boot-starter-data-jpa-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter\4.1.1\spring-boot-starter-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-logging\4.1.1\spring-boot-starter-logging-4.1.1.jar;C:\Users\HP\.m2\repository\ch\qos\logback\logback-classic\1.5.38\logback-classic-1.5.38.jar;C:\Users\HP\.m2\repository\ch\qos\logback\logback-core\1.5.38\logback-core-1.5.38.jar;C:\Users\HP\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.25.5\log4j-to-slf4j-2.25.5.jar;C:\Users\HP\.m2\repository\org\apache\logging\log4j\log4j-api\2.25.5\log4j-api-2.25.5.jar;C:\Users\HP\.m2\repository\org\slf4j\jul-to-slf4j\2.0.18\jul-to-slf4j-2.0.18.jar;C:\Users\HP\.m2\repository\jakarta\annotation\jakarta.annotation-api\3.0.0\jakarta.annotation-api-3.0.0.jar;C:\Users\HP\.m2\repository\org\yaml\snakeyaml\2.6\snakeyaml-2.6.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\4.1.1\spring-boot-starter-jdbc-4.1.1.jar;C:\Users\HP\.m2\repository\com\zaxxer\HikariCP\7.0.2\HikariCP-7.0.2.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-data-jpa\4.1.1\spring-boot-data-jpa-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-data-commons\4.1.1\spring-boot-data-commons-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-persistence\4.1.1\spring-boot-persistence-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\data\spring-data-commons\4.1.1\spring-data-commons-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-hibernate\4.1.1\spring-boot-hibernate-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-jpa\4.1.1\spring-boot-jpa-4.1.1.jar;C:\Users\HP\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.2.0\jakarta.persistence-api-3.2.0.jar;C:\Users\HP\.m2\repository\org\hibernate\orm\hibernate-core\7.4.5.Final\hibernate-core-7.4.5.Final.jar;C:\Users\HP\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\HP\.m2\repository\org\hibernate\models\hibernate-models\1.1.1\hibernate-models-1.1.1.jar;C:\Users\HP\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.9\jaxb-runtime-4.0.9.jar;C:\Users\HP\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.9\jaxb-core-4.0.9.jar;C:\Users\HP\.m2\repository\org\eclipse\angus\angus-activation\2.0.3\angus-activation-2.0.3.jar;C:\Users\HP\.m2\repository\org\glassfish\jaxb\txw2\4.0.9\txw2-4.0.9.jar;C:\Users\HP\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\HP\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-orm\7.0.9\spring-orm-7.0.9.jar;C:\Users\HP\.m2\repository\org\springframework\data\spring-data-jpa\4.1.1\spring-data-jpa-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-tx\7.0.9\spring-tx-7.0.9.jar;C:\Users\HP\.m2\repository\org\antlr\antlr4-runtime\4.13.2\antlr4-runtime-4.13.2.jar;C:\Users\HP\.m2\repository\org\springframework\spring-aspects\7.0.9\spring-aspects-7.0.9.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-jdbc\4.1.1\spring-boot-jdbc-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-sql\4.1.1\spring-boot-sql-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-transaction\4.1.1\spring-boot-transaction-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-jdbc\7.0.9\spring-jdbc-7.0.9.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-validation\4.1.1\spring-boot-starter-validation-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-validation\4.1.1\spring-boot-validation-4.1.1.jar;C:\Users\HP\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\11.0.24\tomcat-embed-el-11.0.24.jar;C:\Users\HP\.m2\repository\org\hibernate\validator\hibernate-validator\9.1.3.Final\hibernate-validator-9.1.3.Final.jar;C:\Users\HP\.m2\repository\jakarta\validation\jakarta.validation-api\3.1.1\jakarta.validation-api-3.1.1.jar;C:\Users\HP\.m2\repository\org\jboss\logging\jboss-logging\3.6.3.Final\jboss-logging-3.6.3.Final.jar;C:\Users\HP\.m2\repository\com\fasterxml\classmate\1.7.3\classmate-1.7.3.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-webmvc\4.1.1\spring-boot-starter-webmvc-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-jackson\4.1.1\spring-boot-starter-jackson-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-jackson\4.1.1\spring-boot-jackson-4.1.1.jar;C:\Users\HP\.m2\repository\tools\jackson\core\jackson-databind\3.1.5\jackson-databind-3.1.5.jar;C:\Users\HP\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar;C:\Users\HP\.m2\repository\tools\jackson\core\jackson-core\3.1.5\jackson-core-3.1.5.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\4.1.1\spring-boot-starter-tomcat-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat-runtime\4.1.1\spring-boot-starter-tomcat-runtime-4.1.1.jar;C:\Users\HP\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\11.0.24\tomcat-embed-core-11.0.24.jar;C:\Users\HP\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\11.0.24\tomcat-embed-websocket-11.0.24.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-tomcat\4.1.1\spring-boot-tomcat-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-http-converter\4.1.1\spring-boot-http-converter-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-web\7.0.9\spring-web-7.0.9.jar;C:\Users\HP\.m2\repository\io\micrometer\micrometer-observation\1.17.1\micrometer-observation-1.17.1.jar;C:\Users\HP\.m2\repository\io\micrometer\micrometer-commons\1.17.1\micrometer-commons-1.17.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-webmvc\4.1.1\spring-boot-webmvc-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-servlet\4.1.1\spring-boot-servlet-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-webmvc\7.0.9\spring-webmvc-7.0.9.jar;C:\Users\HP\.m2\repository\org\springframework\spring-expression\7.0.9\spring-expression-7.0.9.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-aspectj\4.1.1\spring-boot-starter-aspectj-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-aop\7.0.9\spring-aop-7.0.9.jar;C:\Users\HP\.m2\repository\org\springframework\spring-beans\7.0.9\spring-beans-7.0.9.jar;C:\Users\HP\.m2\repository\org\aspectj\aspectjweaver\1.9.25.1\aspectjweaver-1.9.25.1.jar;C:\Users\HP\.m2\repository\org\mapstruct\mapstruct\1.6.3\mapstruct-1.6.3.jar;C:\Users\HP\.m2\repository\org\springdoc\springdoc-openapi-starter-webmvc-ui\3.0.3\springdoc-openapi-starter-webmvc-ui-3.0.3.jar;C:\Users\HP\.m2\repository\org\springdoc\springdoc-openapi-starter-webmvc-api\3.0.3\springdoc-openapi-starter-webmvc-api-3.0.3.jar;C:\Users\HP\.m2\repository\org\springdoc\springdoc-openapi-starter-common\3.0.3\springdoc-openapi-starter-common-3.0.3.jar;C:\Users\HP\.m2\repository\io\swagger\core\v3\swagger-core-jakarta\2.2.47\swagger-core-jakarta-2.2.47.jar;C:\Users\HP\.m2\repository\org\apache\commons\commons-lang3\3.20.0\commons-lang3-3.20.0.jar;C:\Users\HP\.m2\repository\io\swagger\core\v3\swagger-annotations-jakarta\2.2.47\swagger-annotations-jakarta-2.2.47.jar;C:\Users\HP\.m2\repository\io\swagger\core\v3\swagger-models-jakarta\2.2.47\swagger-models-jakarta-2.2.47.jar;C:\Users\HP\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.21.5\jackson-databind-2.21.5.jar;C:\Users\HP\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.21.5\jackson-core-2.21.5.jar;C:\Users\HP\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.21.5\jackson-dataformat-yaml-2.21.5.jar;C:\Users\HP\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.21.5\jackson-datatype-jsr310-2.21.5.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-web-server\4.1.1\spring-boot-web-server-4.1.1.jar;C:\Users\HP\.m2\repository\org\webjars\swagger-ui\5.32.2\swagger-ui-5.32.2.jar;C:\Users\HP\.m2\repository\org\webjars\webjars-locator-lite\1.1.4\webjars-locator-lite-1.1.4.jar;C:\Users\HP\.m2\repository\org\jspecify\jspecify\1.0.1\jspecify-1.0.1.jar;C:\Users\HP\.m2\repository\org\projectlombok\lombok\1.18.46\lombok-1.18.46.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-devtools\4.1.1\spring-boot-devtools-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot\4.1.1\spring-boot-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-context\7.0.9\spring-context-7.0.9.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\4.1.1\spring-boot-autoconfigure-4.1.1.jar;C:\Users\HP\.m2\repository\com\mysql\mysql-connector-j\9.7.0\mysql-connector-j-9.7.0.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-test\4.1.1\spring-boot-starter-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-test\4.1.1\spring-boot-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\4.1.1\spring-boot-test-autoconfigure-4.1.1.jar;C:\Users\HP\.m2\repository\com\jayway\jsonpath\json-path\2.10.0\json-path-2.10.0.jar;C:\Users\HP\.m2\repository\org\slf4j\slf4j-api\2.0.18\slf4j-api-2.0.18.jar;C:\Users\HP\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.5\jakarta.xml.bind-api-4.0.5.jar;C:\Users\HP\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar;C:\Users\HP\.m2\repository\net\minidev\json-smart\2.6.0\json-smart-2.6.0.jar;C:\Users\HP\.m2\repository\net\minidev\accessors-smart\2.6.0\accessors-smart-2.6.0.jar;C:\Users\HP\.m2\repository\org\ow2\asm\asm\9.7.1\asm-9.7.1.jar;C:\Users\HP\.m2\repository\org\assertj\assertj-core\3.27.7\assertj-core-3.27.7.jar;C:\Users\HP\.m2\repository\net\bytebuddy\byte-buddy\1.18.11\byte-buddy-1.18.11.jar;C:\Users\HP\.m2\repository\org\awaitility\awaitility\4.3.0\awaitility-4.3.0.jar;C:\Users\HP\.m2\repository\org\hamcrest\hamcrest\3.0\hamcrest-3.0.jar;C:\Users\HP\.m2\repository\org\junit\jupiter\junit-jupiter\6.0.3\junit-jupiter-6.0.3.jar;C:\Users\HP\.m2\repository\org\junit\jupiter\junit-jupiter-api\6.0.3\junit-jupiter-api-6.0.3.jar;C:\Users\HP\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\HP\.m2\repository\org\junit\platform\junit-platform-commons\6.0.3\junit-platform-commons-6.0.3.jar;C:\Users\HP\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\HP\.m2\repository\org\junit\jupiter\junit-jupiter-params\6.0.3\junit-jupiter-params-6.0.3.jar;C:\Users\HP\.m2\repository\org\junit\jupiter\junit-jupiter-engine\6.0.3\junit-jupiter-engine-6.0.3.jar;C:\Users\HP\.m2\repository\org\junit\platform\junit-platform-engine\6.0.3\junit-platform-engine-6.0.3.jar;C:\Users\HP\.m2\repository\org\mockito\mockito-core\5.23.0\mockito-core-5.23.0.jar;C:\Users\HP\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.11\byte-buddy-agent-1.18.11.jar;C:\Users\HP\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\HP\.m2\repository\org\mockito\mockito-junit-jupiter\5.23.0\mockito-junit-jupiter-5.23.0.jar;C:\Users\HP\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\HP\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\HP\.m2\repository\org\springframework\spring-core\7.0.9\spring-core-7.0.9.jar;C:\Users\HP\.m2\repository\commons-logging\commons-logging\1.3.6\commons-logging-1.3.6.jar;C:\Users\HP\.m2\repository\org\springframework\spring-test\7.0.9\spring-test-7.0.9.jar;C:\Users\HP\.m2\repository\org\xmlunit\xmlunit-core\2.11.0\xmlunit-core-2.11.0.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa-test\4.1.1\spring-boot-starter-data-jpa-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc-test\4.1.1\spring-boot-starter-jdbc-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-jdbc-test\4.1.1\spring-boot-jdbc-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-data-jpa-test\4.1.1\spring-boot-data-jpa-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-jpa-test\4.1.1\spring-boot-jpa-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-validation-test\4.1.1\spring-boot-starter-validation-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-webmvc-test\4.1.1\spring-boot-starter-webmvc-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-starter-jackson-test\4.1.1\spring-boot-starter-jackson-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-webmvc-test\4.1.1\spring-boot-webmvc-test-4.1.1.jar;C:\Users\HP\.m2\repository\org\springframework\boot\spring-boot-resttestclient\4.1.1\spring-boot-resttestclient-4.1.1.jar;C:\Users\HP\.m2\repository\com\h2database\h2\2.4.240\h2-2.4.240.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\HP"/>
+    <property name="user.language" value="fr"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-01-20"/>
+    <property name="java.home" value="C:\Users\HP\.jdks\ms-17.0.18"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\HP\Downloads\autoloc-api\autoloc-api"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="FILE_LOG_CHARSET" value="UTF-8"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="surefire.real.class.path" value="C:\Users\HP\AppData\Local\Temp\surefire9900073250882749210\surefirebooter-20261230120304312_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.18+8-LTS"/>
+    <property name="user.name" value="HP"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="Cp1252"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Microsoft-13106358"/>
+    <property name="localRepository" value="C:\Users\HP\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/microsoft/openjdk/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\HP\AppData\Local\Temp\"/>
+    <property name="com.zaxxer.hikari.pool_number" value="2"/>
+    <property name="java.version" value="17.0.18"/>
+    <property name="user.dir" value="C:\Users\HP\Downloads\autoloc-api\autoloc-api"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="26872"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="CONSOLE_LOG_CHARSET" value="windows-1252"/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Users\HP\.jdks\ms-17.0.18\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Common Files\Oracle\Java\javapath;C:\oraclexe\app\oracle\product\11.2.0\server\bin;C:\Program Files (x86)\VMware\VMware Workstation\bin\;C:\Users\HP\Downloads\WINDOWS.X64_193000_db_home\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files (x86)\Microsoft SQL Server\110\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\120\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\160\Tools\Binn\;C:\Program Files\Microsoft SQL Server\160\Tools\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files (x86)\ZeroTier\One\;C:\ProgramData\ComposerSetup\bin;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Users\HP\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\HP\AppData\Local\Programs\Python\Python313\;C:\Users\HP\scoop\shims;C:\Users\HP\Desktop\Django Environnement\Scripts\;C:\Users\HP\Desktop\Django Environnement\;C:\Users\HP\AppData\Local\Programs\Python\Launcher\;C:\Users\HP\AppData\Local\Microsoft\WindowsApps;C:\Users\HP\AppData\Local\Programs\Microsoft VS Code\bin;C:\xampp\php;C:\Users\HP\AppData\Roaming\Composer\vendor\bin;C:\Users\HP\AppData\Local\Microsoft\WinGet\Links;C:\Users\HP\AppData\Roaming\npm;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Microsoft"/>
+    <property name="java.vm.version" value="17.0.18+8-LTS"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="61.0"/>
+    <property name="LOGGED_APPLICATION_NAME" value="[autoloc-api] "/>
+  </properties>
+  <testcase name="findSignesAnneeEnCoursIgnoresOtherYears" classname="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="0.926">
+    <system-out><![CDATA[2026-12-30T12:03:44.228+01:00  INFO 26872 --- [autoloc-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest]: Chap11KeywordsJpqlIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-30T12:03:44.295+01:00  INFO 26872 --- [autoloc-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tn.esprit.autoloc.AutolocApiApplication for test class tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest
+2026-12-30T12:03:44.298+01:00  INFO 26872 --- [autoloc-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest]: Chap11KeywordsJpqlIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-30T12:03:44.303+01:00  INFO 26872 --- [autoloc-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tn.esprit.autoloc.AutolocApiApplication for test class tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest
+2026-12-30T12:03:44.320+01:00  INFO 26872 --- [autoloc-api] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-30T12:03:44.408+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.a.Chap11KeywordsJpqlIntegrationTest  : Starting Chap11KeywordsJpqlIntegrationTest using Java 17.0.18 with PID 26872 (started by HP in C:\Users\HP\Downloads\autoloc-api\autoloc-api)
+2026-12-30T12:03:44.408+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.a.Chap11KeywordsJpqlIntegrationTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-30T12:03:45.392+01:00  INFO 26872 --- [autoloc-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-30T12:03:45.492+01:00  INFO 26872 --- [autoloc-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 95 ms. Found 10 JPA repository interfaces.
+2026-12-30T12:03:45.865+01:00  INFO 26872 --- [autoloc-api] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-30T12:03:45.940+01:00  INFO 26872 --- [autoloc-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-30T12:03:45.943+01:00  INFO 26872 --- [autoloc-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-30T12:03:45.948+01:00  INFO 26872 --- [autoloc-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:autoloc-chap11 user=SA
+2026-12-30T12:03:45.949+01:00  INFO 26872 --- [autoloc-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-30T12:03:45.951+01:00  INFO 26872 --- [autoloc-api] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:autoloc-chap11]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: AUTOLOC-CHAP11/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-30T12:03:46.426+01:00  INFO 26872 --- [autoloc-api] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-30T12:03:46.437+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    drop table if exists agence cascade 
+2026-12-30T12:03:46.438+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    drop table if exists client cascade 
+2026-12-30T12:03:46.439+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    drop table if exists contrat cascade 
+2026-12-30T12:03:46.440+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    drop table if exists employe cascade 
+2026-12-30T12:03:46.440+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    drop table if exists equipement cascade 
+2026-12-30T12:03:46.441+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    drop table if exists maintenance cascade 
+2026-12-30T12:03:46.441+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    drop table if exists paiement cascade 
+2026-12-30T12:03:46.441+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    drop table if exists reservation cascade 
+2026-12-30T12:03:46.441+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    drop table if exists vehicule cascade 
+2026-12-30T12:03:46.442+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    drop table if exists vehicule_equipement cascade 
+2026-12-30T12:03:46.444+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    create table agence (
+        effectif integer not null,
+        id_agence bigint generated by default as identity,
+        telephone varchar(20),
+        ville varchar(50) not null,
+        nom varchar(100) not null,
+        adresse varchar(200) not null,
+        primary key (id_agence)
+    )
+2026-12-30T12:03:46.447+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    create table client (
+        date_inscription date not null,
+        id_client bigint generated by default as identity,
+        telephone varchar(20),
+        num_permis varchar(30) not null unique,
+        nom varchar(50) not null,
+        prenom varchar(50) not null,
+        email varchar(100) not null unique,
+        primary key (id_client)
+    )
+2026-12-30T12:03:46.452+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    create table contrat (
+        date_signature date not null,
+        montant_total numeric(10,2) not null,
+        valide boolean not null,
+        id_contrat bigint generated by default as identity,
+        primary key (id_contrat)
+    )
+2026-12-30T12:03:46.454+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    create table employe (
+        id_agence bigint,
+        id_employe bigint generated by default as identity,
+        nom varchar(50) not null,
+        prenom varchar(50) not null,
+        role enum ('AGENT','MANAGER') not null,
+        primary key (id_employe)
+    )
+2026-12-30T12:03:46.458+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    create table equipement (
+        id_equipement bigint generated by default as identity,
+        libelle varchar(50) not null unique,
+        primary key (id_equipement)
+    )
+2026-12-30T12:03:46.460+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    create table maintenance (
+        date_debut date not null,
+        date_fin date,
+        id_maintenance bigint generated by default as identity,
+        id_vehicule bigint not null,
+        description varchar(255),
+        primary key (id_maintenance)
+    )
+2026-12-30T12:03:46.463+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    create table paiement (
+        date_paiement date not null,
+        montant numeric(10,2) not null,
+        id_contrat bigint not null,
+        id_paiement bigint generated by default as identity,
+        mode_paiement enum ('CARTE','ESPECES','VIREMENT') not null,
+        primary key (id_paiement)
+    )
+2026-12-30T12:03:46.468+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    create table reservation (
+        date_debut date not null,
+        date_fin date not null,
+        id_client bigint not null,
+        id_contrat bigint unique,
+        id_reservation bigint generated by default as identity,
+        id_vehicule bigint not null,
+        statut enum ('ANNULEE','CONFIRMEE','EN_ATTENTE','TERMINEE') not null,
+        primary key (id_reservation)
+    )
+2026-12-30T12:03:46.472+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    create table vehicule (
+        tarif_journalier numeric(10,2) not null,
+        id_agence bigint,
+        id_vehicule bigint generated by default as identity,
+        immatriculation varchar(20) not null unique,
+        marque varchar(50) not null,
+        modele varchar(50) not null,
+        categorie enum ('BERLINE','CITADINE','SUV','UTILITAIRE') not null,
+        statut enum ('DISPONIBLE','LOUE','MAINTENANCE') not null,
+        primary key (id_vehicule)
+    )
+2026-12-30T12:03:46.475+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    create table vehicule_equipement (
+        id_equipement bigint not null,
+        id_vehicule bigint not null
+    )
+2026-12-30T12:03:46.477+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    alter table if exists employe 
+       add constraint FKkx0kdlxa9oc734x3sn2unqr16 
+       foreign key (id_agence) 
+       references agence
+2026-12-30T12:03:46.480+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    alter table if exists maintenance 
+       add constraint FK6ta7o6qnxeg1u8xbsw1k5r98d 
+       foreign key (id_vehicule) 
+       references vehicule
+2026-12-30T12:03:46.484+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    alter table if exists paiement 
+       add constraint FK8vm7lxgr46wiqa795ggytc51p 
+       foreign key (id_contrat) 
+       references contrat
+2026-12-30T12:03:46.489+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    alter table if exists reservation 
+       add constraint FK8j8ou6fsjhc6bnhnxsyas7ir9 
+       foreign key (id_client) 
+       references client
+2026-12-30T12:03:46.492+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    alter table if exists reservation 
+       add constraint FK1f4vweckhcp75l2yx4kxyf0qt 
+       foreign key (id_contrat) 
+       references contrat
+2026-12-30T12:03:46.496+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    alter table if exists reservation 
+       add constraint FKkjk043qaf3enjkq51bbbgau3y 
+       foreign key (id_vehicule) 
+       references vehicule
+2026-12-30T12:03:46.501+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    alter table if exists vehicule 
+       add constraint FK4t8nvur8917530h7herit6hwa 
+       foreign key (id_agence) 
+       references agence
+2026-12-30T12:03:46.505+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    alter table if exists vehicule_equipement 
+       add constraint FKe2cxf4itmvsn3n0f75ydtdkr5 
+       foreign key (id_vehicule) 
+       references vehicule
+2026-12-30T12:03:46.509+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    alter table if exists vehicule_equipement 
+       add constraint FKcrocgoiheok0nrkbxkx9id1mm 
+       foreign key (id_equipement) 
+       references equipement
+2026-12-30T12:03:46.514+01:00  INFO 26872 --- [autoloc-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-30T12:03:47.855+01:00  WARN 26872 --- [autoloc-api] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-30T12:03:49.350+01:00  INFO 26872 --- [autoloc-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-30T12:03:49.351+01:00  INFO 26872 --- [autoloc-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-30T12:03:49.364+01:00  INFO 26872 --- [autoloc-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 10 ms
+2026-12-30T12:03:49.443+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.a.Chap11KeywordsJpqlIntegrationTest  : Started Chap11KeywordsJpqlIntegrationTest in 5.124 seconds (process running for 44.754)
+2026-12-30T12:03:49.446+01:00  WARN 26872 --- [autoloc-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-30T12:03:49.446+01:00  WARN 26872 --- [autoloc-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-30T12:03:49.447+01:00  INFO 26872 --- [autoloc-api] [   scheduling-1] t.e.autoloc.io.AgenceLoggerReporter      : Controle de l'effectif des agences
+2026-12-30T12:03:49.452+01:00  INFO 26872 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.findAllWithNbEmployes()
+2026-12-30T12:03:49.463+01:00 DEBUG 26872 --- [autoloc-api] [   scheduling-1] org.hibernate.SQL                        : 
+    select
+        a1_0.id_agence,
+        a1_0.nom,
+        a1_0.effectif,
+        count(e1_0.id_employe) 
+    from
+        agence a1_0 
+    left join
+        employe e1_0 
+            on a1_0.id_agence=e1_0.id_agence 
+    group by
+        a1_0.id_agence,
+        a1_0.nom,
+        a1_0.effectif
+2026-12-30T12:03:49.476+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:49.477+01:00  INFO 26872 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.findAllWithNbEmployes()
+2026-12-30T12:03:49.477+01:00  INFO 26872 --- [autoloc-api] [   scheduling-1] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de AgenceServiceImpl.controlerEffectif() : 31.198 ms
+2026-12-30T12:03:49.480+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:49.485+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:49.486+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:49.488+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:49.494+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:49.494+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:49.496+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:49.500+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:49.501+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:49.503+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:49.508+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:49.509+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:49.510+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:49.513+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:49.513+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:49.514+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:49.517+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:49.518+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:49.519+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:49.521+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:49.523+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IContratRepository.save()
+2026-12-30T12:03:49.526+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        contrat
+        (date_signature, montant_total, valide, id_contrat) 
+    values
+        (?, ?, ?, default)
+2026-12-30T12:03:49.533+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IContratRepository.save()
+2026-12-30T12:03:49.533+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IContratRepository.save()
+2026-12-30T12:03:49.534+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        contrat
+        (date_signature, montant_total, valide, id_contrat) 
+    values
+        (?, ?, ?, default)
+2026-12-30T12:03:49.535+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IContratRepository.save()
+2026-12-30T12:03:49.537+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IContratRepository.save()
+2026-12-30T12:03:49.538+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        contrat
+        (date_signature, montant_total, valide, id_contrat) 
+    values
+        (?, ?, ?, default)
+2026-12-30T12:03:49.538+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IContratRepository.save()
+2026-12-30T12:03:49.809+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IContratRepository.rechercherSignesAnneeEnCours()
+2026-12-30T12:03:49.828+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    select
+        c1_0.id_contrat,
+        c1_0.date_signature,
+        c1_0.montant_total,
+        c1_0.valide 
+    from
+        contrat c1_0 
+    where
+        extract(year from c1_0.date_signature)=extract(year from current_date) 
+    order by
+        c1_0.date_signature
+2026-12-30T12:03:49.851+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IContratRepository.rechercherSignesAnneeEnCours()
+2026-12-30T12:03:49.851+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de ContratServiceImpl.findSignesAnneeEnCours() : 42.305 ms
+]]></system-out>
+  </testcase>
+  <testcase name="findByNomReturnsAgenceWhenUnique" classname="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="0.224">
+    <system-out><![CDATA[2026-12-30T12:03:50.383+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.385+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.386+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.386+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.387+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.389+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.389+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.391+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.393+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.393+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.394+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.396+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.396+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.397+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.399+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.399+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.400+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.401+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.402+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.404+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.408+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.450+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.findByNom()
+2026-12-30T12:03:50.540+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id_agence,
+        a1_0.adresse,
+        a1_0.effectif,
+        a1_0.nom,
+        a1_0.telephone,
+        a1_0.ville 
+    from
+        agence a1_0 
+    where
+        a1_0.nom=?
+2026-12-30T12:03:50.542+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.findByNom()
+2026-12-30T12:03:50.542+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de AgenceServiceImpl.findByNom() : 92.798 ms
+]]></system-out>
+  </testcase>
+  <testcase name="findByNomReturns404WhenMissing" classname="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="0.072">
+    <system-out><![CDATA[2026-12-30T12:03:50.612+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.613+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.615+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.615+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.616+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.618+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.619+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.622+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.624+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.625+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.626+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.628+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.628+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.630+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.633+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.634+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.636+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.639+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.640+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.640+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.642+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.644+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.findByNom()
+2026-12-30T12:03:50.647+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id_agence,
+        a1_0.adresse,
+        a1_0.effectif,
+        a1_0.nom,
+        a1_0.telephone,
+        a1_0.ville 
+    from
+        agence a1_0 
+    where
+        a1_0.nom=?
+2026-12-30T12:03:50.648+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.findByNom()
+2026-12-30T12:03:50.652+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de AgenceServiceImpl.findByNom() : 6.140 ms
+]]></system-out>
+  </testcase>
+  <testcase name="findByEffectifAgenceMinKeepsOnlyVehiculesOfLargeAgences" classname="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="0.085">
+    <system-out><![CDATA[2026-12-30T12:03:50.687+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.690+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.692+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.692+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.693+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.694+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.694+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.696+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.698+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.698+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.700+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.702+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.702+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.704+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.707+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.707+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.708+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.711+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.711+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.712+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.714+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.717+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.rechercherParEffectifAgenceMin()
+2026-12-30T12:03:50.727+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id_vehicule,
+        v1_0.id_agence,
+        v1_0.categorie,
+        v1_0.immatriculation,
+        v1_0.marque,
+        v1_0.modele,
+        v1_0.statut,
+        v1_0.tarif_journalier 
+    from
+        vehicule v1_0 
+    join
+        agence a1_0 
+            on a1_0.id_agence=v1_0.id_agence 
+    where
+        a1_0.effectif>=? 
+    order by
+        v1_0.id_vehicule
+2026-12-30T12:03:50.735+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.rechercherParEffectifAgenceMin()
+2026-12-30T12:03:50.735+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de VehiculeServiceImpl.findByEffectifAgenceMin() : 18.612 ms
+2026-12-30T12:03:50.751+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.rechercherParEffectifAgenceMin()
+2026-12-30T12:03:50.754+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id_vehicule,
+        v1_0.id_agence,
+        v1_0.categorie,
+        v1_0.immatriculation,
+        v1_0.marque,
+        v1_0.modele,
+        v1_0.statut,
+        v1_0.tarif_journalier 
+    from
+        vehicule v1_0 
+    join
+        agence a1_0 
+            on a1_0.id_agence=v1_0.id_agence 
+    where
+        a1_0.effectif>=? 
+    order by
+        v1_0.id_vehicule
+2026-12-30T12:03:50.756+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.rechercherParEffectifAgenceMin()
+2026-12-30T12:03:50.756+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de VehiculeServiceImpl.findByEffectifAgenceMin() : 6.046 ms
+]]></system-out>
+  </testcase>
+  <testcase name="ajouterVehiculeParDefautUsesCurrentDate" classname="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="0.09">
+    <system-out><![CDATA[2026-12-30T12:03:50.776+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.777+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.778+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.778+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.779+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.782+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.782+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.783+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.785+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.786+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.789+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.792+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.792+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.793+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.794+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.795+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.796+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.797+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.798+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.799+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.801+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.809+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.811+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.813+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.813+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de VehiculeServiceImpl.ajouterVehiculeParDefaut() : 7.220 ms
+]]></system-out>
+  </testcase>
+  <testcase name="findByImmatriculationReturnsVehicule" classname="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="0.093">
+    <system-out><![CDATA[2026-12-30T12:03:50.876+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.877+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.879+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.880+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.882+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.884+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.885+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.886+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.890+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.891+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.892+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.894+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.895+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.898+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.904+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.906+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.908+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.913+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.913+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.914+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.917+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.932+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.rechercherParImmatriculation()
+2026-12-30T12:03:50.943+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id_vehicule,
+        v1_0.id_agence,
+        v1_0.categorie,
+        v1_0.immatriculation,
+        v1_0.marque,
+        v1_0.modele,
+        v1_0.statut,
+        v1_0.tarif_journalier 
+    from
+        vehicule v1_0 
+    where
+        v1_0.immatriculation=?
+2026-12-30T12:03:50.946+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.rechercherParImmatriculation()
+2026-12-30T12:03:50.947+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de VehiculeServiceImpl.findByImmatriculation() : 16.301 ms
+]]></system-out>
+  </testcase>
+  <testcase name="findAllWithNbVehiculesCountsVehiculesOfEachAgence" classname="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="0.063">
+    <system-out><![CDATA[2026-12-30T12:03:50.963+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.964+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.966+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.966+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.967+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.968+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.968+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:50.970+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.972+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:50.972+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.974+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.976+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.977+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.978+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.980+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.980+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.982+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.984+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.984+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:50.985+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:50.989+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:50.991+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.findAllWithNbVehicules()
+2026-12-30T12:03:50.997+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id_agence,
+        a1_0.nom,
+        a1_0.ville,
+        count(v1_0.id_vehicule) 
+    from
+        agence a1_0 
+    left join
+        vehicule v1_0 
+            on a1_0.id_agence=v1_0.id_agence 
+    group by
+        a1_0.id_agence,
+        a1_0.nom,
+        a1_0.ville 
+    order by
+        a1_0.id_agence
+2026-12-30T12:03:51.000+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.findAllWithNbVehicules()
+2026-12-30T12:03:51.002+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.findAllWithNbVehicules()
+2026-12-30T12:03:51.008+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id_agence,
+        a1_0.nom,
+        a1_0.ville,
+        count(v1_0.id_vehicule) 
+    from
+        agence a1_0 
+    left join
+        vehicule v1_0 
+            on a1_0.id_agence=v1_0.id_agence 
+    group by
+        a1_0.id_agence,
+        a1_0.nom,
+        a1_0.ville 
+    order by
+        a1_0.id_agence
+2026-12-30T12:03:51.010+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.findAllWithNbVehicules()
+2026-12-30T12:03:51.011+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de AgenceServiceImpl.findAllWithNbVehicules() : 7.881 ms
+]]></system-out>
+  </testcase>
+  <testcase name="findByAdresseMatchesPartOfAddressIgnoringCase" classname="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="0.291">
+    <system-out><![CDATA[2026-12-30T12:03:51.032+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.033+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.035+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.036+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.042+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.044+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.045+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.046+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.047+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.048+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.049+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.056+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.057+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.058+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.059+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.060+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.061+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.063+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.063+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.064+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.068+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.073+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.findByAdresseContainingIgnoreCase()
+2026-12-30T12:03:51.300+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id_agence,
+        a1_0.adresse,
+        a1_0.effectif,
+        a1_0.nom,
+        a1_0.telephone,
+        a1_0.ville 
+    from
+        agence a1_0 
+    where
+        upper(a1_0.adresse) like upper(?) escape '\'
+2026-12-30T12:03:51.307+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.findByAdresseContainingIgnoreCase()
+2026-12-30T12:03:51.307+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de AgenceServiceImpl.findByAdresse() : 234.898 ms
+]]></system-out>
+  </testcase>
+  <testcase name="findByTarifMinReturnsVehiculesSortedDescending" classname="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="0.218">
+    <system-out><![CDATA[2026-12-30T12:03:51.357+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.360+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.363+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.364+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.370+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.371+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.372+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.382+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.383+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.384+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.387+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.390+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.390+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.391+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.392+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.393+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.393+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.395+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.395+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.396+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.397+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.400+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.findByTarifJournalierGreaterThanEqualOrderByTarifJournalierDesc()
+2026-12-30T12:03:51.525+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id_vehicule,
+        v1_0.id_agence,
+        v1_0.categorie,
+        v1_0.immatriculation,
+        v1_0.marque,
+        v1_0.modele,
+        v1_0.statut,
+        v1_0.tarif_journalier 
+    from
+        vehicule v1_0 
+    where
+        v1_0.tarif_journalier>=? 
+    order by
+        v1_0.tarif_journalier desc
+2026-12-30T12:03:51.529+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.findByTarifJournalierGreaterThanEqualOrderByTarifJournalierDesc()
+2026-12-30T12:03:51.530+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de VehiculeServiceImpl.findByTarifMin() : 129.571 ms
+]]></system-out>
+  </testcase>
+  <testcase name="findByNomReturns400WhenParameterMissing" classname="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="0.075">
+    <system-out><![CDATA[2026-12-30T12:03:51.543+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.545+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.546+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.546+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.547+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.548+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.549+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.550+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.554+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.554+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.580+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.583+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.584+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.589+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.592+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.592+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.594+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.596+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.596+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.597+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.598+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+]]></system-out>
+  </testcase>
+  <testcase name="findByNomReturns300WhenNotUnique" classname="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="0.103">
+    <system-out><![CDATA[2026-12-30T12:03:51.633+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.636+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.639+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.639+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.639+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.642+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.643+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.644+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.646+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.646+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.647+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.649+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.650+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.654+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.656+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.656+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.657+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.660+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.660+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.660+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.662+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.665+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.672+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.675+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.688+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.findByNom()
+2026-12-30T12:03:51.694+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    select
+        a1_0.id_agence,
+        a1_0.adresse,
+        a1_0.effectif,
+        a1_0.nom,
+        a1_0.telephone,
+        a1_0.ville 
+    from
+        agence a1_0 
+    where
+        a1_0.nom=?
+2026-12-30T12:03:51.695+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.findByNom()
+2026-12-30T12:03:51.705+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de AgenceServiceImpl.findByNom() : 17.758 ms
+]]></system-out>
+  </testcase>
+  <testcase name="findTarifSuperieurMoyenneReturnsVehiculesAboveAverageSortedDescending" classname="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="0.11">
+    <system-out><![CDATA[2026-12-30T12:03:51.727+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.728+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.730+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.730+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.731+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.741+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.742+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.744+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.745+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.746+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.747+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.749+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.753+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.754+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.757+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.759+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.760+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.761+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.763+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.764+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.766+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.770+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.rechercherTarifSuperieurMoyenne()
+2026-12-30T12:03:51.778+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id_vehicule,
+        v1_0.id_agence,
+        v1_0.categorie,
+        v1_0.immatriculation,
+        v1_0.marque,
+        v1_0.modele,
+        v1_0.statut,
+        v1_0.tarif_journalier 
+    from
+        vehicule v1_0 
+    where
+        v1_0.tarif_journalier>(
+            select
+                avg(v2_0.tarif_journalier) 
+            from
+                vehicule v2_0
+        ) 
+    order by
+        v1_0.tarif_journalier desc
+2026-12-30T12:03:51.815+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.rechercherTarifSuperieurMoyenne()
+2026-12-30T12:03:51.815+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de VehiculeServiceImpl.findTarifSuperieurMoyenne() : 44.417 ms
+]]></system-out>
+  </testcase>
+  <testcase name="findAllMarquesReturnsDistinctSortedBrands" classname="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="0.072">
+    <system-out><![CDATA[2026-12-30T12:03:51.845+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.846+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.848+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.849+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.851+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.853+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.854+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.856+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.856+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.858+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.860+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.864+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.864+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.866+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.871+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.871+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.872+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.877+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.877+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.879+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.882+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.888+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.findAllMarques()
+2026-12-30T12:03:51.893+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    select
+        distinct v1_0.marque 
+    from
+        vehicule v1_0 
+    order by
+        v1_0.marque
+2026-12-30T12:03:51.896+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.findAllMarques()
+2026-12-30T12:03:51.897+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de VehiculeServiceImpl.findAllMarques() : 8.821 ms
+]]></system-out>
+  </testcase>
+  <testcase name="findByImmatriculationReturns404WhenMissing" classname="tn.esprit.autoloc.Chap11KeywordsJpqlIntegrationTest" time="0.063">
+    <system-out><![CDATA[2026-12-30T12:03:51.921+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.922+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.924+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.924+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.925+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.926+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.928+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IAgenceRepository.save()
+2026-12-30T12:03:51.928+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        agence
+        (adresse, effectif, nom, telephone, ville, id_agence) 
+    values
+        (?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.930+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IAgenceRepository.save()
+2026-12-30T12:03:51.931+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.932+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.936+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.936+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.938+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.940+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.940+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.941+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.943+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.943+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.save()
+2026-12-30T12:03:51.944+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    insert 
+    into
+        vehicule
+        (id_agence, categorie, immatriculation, marque, modele, statut, tarif_journalier, id_vehicule) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, default)
+2026-12-30T12:03:51.947+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.save()
+2026-12-30T12:03:51.953+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Debut de IVehiculeRepository.rechercherParImmatriculation()
+2026-12-30T12:03:51.957+01:00 DEBUG 26872 --- [autoloc-api] [           main] org.hibernate.SQL                        : 
+    select
+        v1_0.id_vehicule,
+        v1_0.id_agence,
+        v1_0.categorie,
+        v1_0.immatriculation,
+        v1_0.marque,
+        v1_0.modele,
+        v1_0.statut,
+        v1_0.tarif_journalier 
+    from
+        vehicule v1_0 
+    where
+        v1_0.immatriculation=?
+2026-12-30T12:03:51.958+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.RepositoryLogging     : Fin de IVehiculeRepository.rechercherParImmatriculation()
+2026-12-30T12:03:51.960+01:00  INFO 26872 --- [autoloc-api] [           main] t.e.autoloc.aspect.ServiceExecutionTime  : Temps d'execution de VehiculeServiceImpl.findByImmatriculation() : 7.467 ms
+]]></system-out>
+  </testcase>
+</testsuite>

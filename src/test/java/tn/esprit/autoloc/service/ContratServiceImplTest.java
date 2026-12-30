@@ -185,4 +185,14 @@ class ContratServiceImplTest {
         assertThrows(ResourceNotFoundException.class, () -> service.deleteById(99L));
         verify(repository, never()).deleteById(any());
     }
+
+    // ---------- Chapitre 11 ----------
+
+    @Test
+    void findSignesAnneeEnCoursDelegatesToRepository() {
+        List<Contrat> contrats = List.of(valid());
+        when(repository.rechercherSignesAnneeEnCours()).thenReturn(contrats);
+
+        assertSame(contrats, service.findSignesAnneeEnCours());
+    }
 }

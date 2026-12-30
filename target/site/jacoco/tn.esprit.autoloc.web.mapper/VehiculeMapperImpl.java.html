@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VehiculeMapperImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">autoloc-api</a> &gt; <a href="index.source.html" class="el_package">tn.esprit.autoloc.web.mapper</a> &gt; <span class="el_source">VehiculeMapperImpl.java</span></div><h1>VehiculeMapperImpl.java</h1><pre class="source lang-java linenums">package tn.esprit.autoloc.web.mapper;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import javax.annotation.processing.Generated;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.CategorieVehicule;
+import tn.esprit.autoloc.domain.StatutVehicule;
+import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.web.dto.AgenceSummary;
+import tn.esprit.autoloc.web.dto.EquipementResponse;
+import tn.esprit.autoloc.web.dto.VehiculeResponse;
+import tn.esprit.autoloc.web.dto.VehiculeSummary;
+
+@Generated(
+    value = &quot;org.mapstruct.ap.MappingProcessor&quot;,
+    date = &quot;2026-12-30T12:02:41+0100&quot;,
+    comments = &quot;version: 1.6.3, compiler: javac, environment: Java 17.0.18 (Microsoft)&quot;
+)
+@Component
+<span class="fc" id="L24">public class VehiculeMapperImpl implements VehiculeMapper {</span>
+
+    @Autowired
+    private EquipementMapper equipementMapper;
+
+    @Override
+    public VehiculeResponse toResponse(Vehicule vehicule) {
+<span class="nc bnc" id="L31" title="All 2 branches missed.">        if ( vehicule == null ) {</span>
+<span class="nc" id="L32">            return null;</span>
+        }
+
+<span class="nc" id="L35">        AgenceSummary agence = null;</span>
+<span class="nc" id="L36">        List&lt;EquipementResponse&gt; equipements = null;</span>
+<span class="nc" id="L37">        Long idVehicule = null;</span>
+<span class="nc" id="L38">        String immatriculation = null;</span>
+<span class="nc" id="L39">        String marque = null;</span>
+<span class="nc" id="L40">        String modele = null;</span>
+<span class="nc" id="L41">        CategorieVehicule categorie = null;</span>
+<span class="nc" id="L42">        BigDecimal tarifJournalier = null;</span>
+<span class="nc" id="L43">        StatutVehicule statut = null;</span>
+
+<span class="nc" id="L45">        agence = agenceToAgenceSummary( vehicule.getAgence() );</span>
+<span class="nc" id="L46">        equipements = equipementMapper.toResponseList( vehicule.getEquipements() );</span>
+<span class="nc" id="L47">        idVehicule = vehicule.getIdVehicule();</span>
+<span class="nc" id="L48">        immatriculation = vehicule.getImmatriculation();</span>
+<span class="nc" id="L49">        marque = vehicule.getMarque();</span>
+<span class="nc" id="L50">        modele = vehicule.getModele();</span>
+<span class="nc" id="L51">        categorie = vehicule.getCategorie();</span>
+<span class="nc" id="L52">        tarifJournalier = vehicule.getTarifJournalier();</span>
+<span class="nc" id="L53">        statut = vehicule.getStatut();</span>
+
+<span class="nc" id="L55">        VehiculeResponse vehiculeResponse = new VehiculeResponse( idVehicule, immatriculation, marque, modele, categorie, tarifJournalier, statut, agence, equipements );</span>
+
+<span class="nc" id="L57">        return vehiculeResponse;</span>
+    }
+
+    @Override
+    public VehiculeSummary toSummary(Vehicule vehicule) {
+<span class="nc bnc" id="L62" title="All 2 branches missed.">        if ( vehicule == null ) {</span>
+<span class="nc" id="L63">            return null;</span>
+        }
+
+<span class="nc" id="L66">        List&lt;EquipementResponse&gt; equipements = null;</span>
+<span class="nc" id="L67">        Long idVehicule = null;</span>
+<span class="nc" id="L68">        String immatriculation = null;</span>
+<span class="nc" id="L69">        String marque = null;</span>
+<span class="nc" id="L70">        String modele = null;</span>
+<span class="nc" id="L71">        CategorieVehicule categorie = null;</span>
+<span class="nc" id="L72">        BigDecimal tarifJournalier = null;</span>
+<span class="nc" id="L73">        StatutVehicule statut = null;</span>
+
+<span class="nc" id="L75">        equipements = equipementMapper.toResponseList( vehicule.getEquipements() );</span>
+<span class="nc" id="L76">        idVehicule = vehicule.getIdVehicule();</span>
+<span class="nc" id="L77">        immatriculation = vehicule.getImmatriculation();</span>
+<span class="nc" id="L78">        marque = vehicule.getMarque();</span>
+<span class="nc" id="L79">        modele = vehicule.getModele();</span>
+<span class="nc" id="L80">        categorie = vehicule.getCategorie();</span>
+<span class="nc" id="L81">        tarifJournalier = vehicule.getTarifJournalier();</span>
+<span class="nc" id="L82">        statut = vehicule.getStatut();</span>
+
+<span class="nc" id="L84">        VehiculeSummary vehiculeSummary = new VehiculeSummary( idVehicule, immatriculation, marque, modele, categorie, tarifJournalier, statut, equipements );</span>
+
+<span class="nc" id="L86">        return vehiculeSummary;</span>
+    }
+
+    @Override
+    public List&lt;VehiculeResponse&gt; toResponseList(List&lt;Vehicule&gt; vehicules) {
+<span class="nc bnc" id="L91" title="All 2 branches missed.">        if ( vehicules == null ) {</span>
+<span class="nc" id="L92">            return null;</span>
+        }
+
+<span class="nc" id="L95">        List&lt;VehiculeResponse&gt; list = new ArrayList&lt;VehiculeResponse&gt;( vehicules.size() );</span>
+<span class="nc bnc" id="L96" title="All 2 branches missed.">        for ( Vehicule vehicule : vehicules ) {</span>
+<span class="nc" id="L97">            list.add( toResponse( vehicule ) );</span>
+<span class="nc" id="L98">        }</span>
+
+<span class="nc" id="L100">        return list;</span>
+    }
+
+    @Override
+    public List&lt;VehiculeSummary&gt; toSummaryList(List&lt;Vehicule&gt; vehicules) {
+<span class="nc bnc" id="L105" title="All 2 branches missed.">        if ( vehicules == null ) {</span>
+<span class="nc" id="L106">            return null;</span>
+        }
+
+<span class="nc" id="L109">        List&lt;VehiculeSummary&gt; list = new ArrayList&lt;VehiculeSummary&gt;( vehicules.size() );</span>
+<span class="nc bnc" id="L110" title="All 2 branches missed.">        for ( Vehicule vehicule : vehicules ) {</span>
+<span class="nc" id="L111">            list.add( toSummary( vehicule ) );</span>
+<span class="nc" id="L112">        }</span>
+
+<span class="nc" id="L114">        return list;</span>
+    }
+
+    protected AgenceSummary agenceToAgenceSummary(Agence agence) {
+<span class="nc bnc" id="L118" title="All 2 branches missed.">        if ( agence == null ) {</span>
+<span class="nc" id="L119">            return null;</span>
+        }
+
+<span class="nc" id="L122">        Long idAgence = null;</span>
+<span class="nc" id="L123">        String nom = null;</span>
+<span class="nc" id="L124">        String ville = null;</span>
+<span class="nc" id="L125">        String adresse = null;</span>
+<span class="nc" id="L126">        String telephone = null;</span>
+<span class="nc" id="L127">        int effectif = 0;</span>
+
+<span class="nc" id="L129">        idAgence = agence.getIdAgence();</span>
+<span class="nc" id="L130">        nom = agence.getNom();</span>
+<span class="nc" id="L131">        ville = agence.getVille();</span>
+<span class="nc" id="L132">        adresse = agence.getAdresse();</span>
+<span class="nc" id="L133">        telephone = agence.getTelephone();</span>
+<span class="nc" id="L134">        effectif = agence.getEffectif();</span>
+
+<span class="nc" id="L136">        AgenceSummary agenceSummary = new AgenceSummary( idAgence, nom, ville, adresse, telephone, effectif );</span>
+
+<span class="nc" id="L138">        return agenceSummary;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

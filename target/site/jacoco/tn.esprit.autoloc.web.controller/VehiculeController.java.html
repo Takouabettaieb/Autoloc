@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VehiculeController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">autoloc-api</a> &gt; <a href="index.source.html" class="el_package">tn.esprit.autoloc.web.controller</a> &gt; <span class="el_source">VehiculeController.java</span></div><h1>VehiculeController.java</h1><pre class="source lang-java linenums">package tn.esprit.autoloc.web.controller;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.service.IVehiculeService;
+import tn.esprit.autoloc.web.dto.VehiculeRequest;
+import tn.esprit.autoloc.web.dto.VehiculeResponse;
+import tn.esprit.autoloc.web.mapper.DtoMapper;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/vehicules&quot;)
+@RequiredArgsConstructor
+public class VehiculeController {
+
+    private final IVehiculeService vehiculeService;
+    private final DtoMapper mapper;
+
+    @GetMapping
+    public List&lt;VehiculeResponse&gt; findAll() {
+<span class="nc" id="L26">        return vehiculeService.findAll().stream().map(mapper::toVehiculeResponse).toList();</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public VehiculeResponse findById(@PathVariable Long id) {
+<span class="nc" id="L31">        return mapper.toVehiculeResponse(vehiculeService.findById(id));</span>
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public VehiculeResponse create(@RequestBody @Valid VehiculeRequest request) {
+<span class="nc" id="L37">        return mapper.toVehiculeResponse(vehiculeService.create(mapper.toEntity(request)));</span>
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    public VehiculeResponse update(@PathVariable Long id, @RequestBody @Valid VehiculeRequest request) {
+<span class="nc" id="L42">        return mapper.toVehiculeResponse(vehiculeService.update(id, mapper.toEntity(request)));</span>
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteById(@PathVariable Long id) {
+<span class="nc" id="L48">        vehiculeService.deleteById(id);</span>
+<span class="nc" id="L49">    }</span>
+
+    // Chapitre 9 : desaffectation de l'agence
+    @DeleteMapping(&quot;/{id}/agence&quot;)
+    public VehiculeResponse desaffecter(@PathVariable Long id) {
+<span class="nc" id="L54">        return mapper.toVehiculeResponse(vehiculeService.desaffecter(id));</span>
+    }
+
+    // Chapitre 9 : affectation d'une agence
+    @PutMapping(&quot;/{idVehicule}/agence/{idAgence}&quot;)
+    public VehiculeResponse affecterAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
+<span class="nc" id="L60">        return mapper.toVehiculeResponse(vehiculeService.affecterAgence(idVehicule, idAgence));</span>
+    }
+
+    // Chapitre 9 : affectation d'un equipement
+    @PutMapping(&quot;/{idVehicule}/equipements/{idEquipement}&quot;)
+    public VehiculeResponse affecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+<span class="nc" id="L66">        return mapper.toVehiculeResponse(vehiculeService.affecterEquipement(idVehicule, idEquipement));</span>
+    }
+
+    // ---------- Chapitre 11 ----------
+
+    // GET /vehicules/tarif-min?tarif=100  (du plus cher au moins cher)
+    @GetMapping(&quot;/tarif-min&quot;)
+    public List&lt;VehiculeResponse&gt; findByTarifMin(@RequestParam BigDecimal tarif) {
+<span class="fc" id="L74">        return toResponses(vehiculeService.findByTarifMin(tarif));</span>
+    }
+
+    // GET /vehicules/immatriculation/1234TU100  (404 si introuvable)
+    @GetMapping(&quot;/immatriculation/{immatriculation}&quot;)
+    public VehiculeResponse findByImmatriculation(@PathVariable String immatriculation) {
+<span class="fc" id="L80">        return mapper.toVehiculeResponse(vehiculeService.findByImmatriculation(immatriculation));</span>
+    }
+
+    // GET /vehicules/effectif-agence?min=3
+    @GetMapping(&quot;/effectif-agence&quot;)
+    public List&lt;VehiculeResponse&gt; findByEffectifAgenceMin(@RequestParam(&quot;min&quot;) int effectifMin) {
+<span class="fc" id="L86">        return toResponses(vehiculeService.findByEffectifAgenceMin(effectifMin));</span>
+    }
+
+    // GET /vehicules/marques
+    @GetMapping(&quot;/marques&quot;)
+    public List&lt;String&gt; findAllMarques() {
+<span class="fc" id="L92">        return vehiculeService.findAllMarques();</span>
+    }
+
+    // GET /vehicules/tarif-superieur-moyenne  (du plus cher au moins cher)
+    @GetMapping(&quot;/tarif-superieur-moyenne&quot;)
+    public List&lt;VehiculeResponse&gt; findTarifSuperieurMoyenne() {
+<span class="fc" id="L98">        return toResponses(vehiculeService.findTarifSuperieurMoyenne());</span>
+    }
+
+    // POST /vehicules/defaut  (aucun corps)
+    @PostMapping(&quot;/defaut&quot;)
+    @ResponseStatus(HttpStatus.CREATED)
+    public VehiculeResponse ajouterVehiculeParDefaut() {
+<span class="fc" id="L105">        return mapper.toVehiculeResponse(vehiculeService.ajouterVehiculeParDefaut());</span>
+    }
+
+    private List&lt;VehiculeResponse&gt; toResponses(List&lt;Vehicule&gt; vehicules) {
+<span class="fc" id="L109">        return vehicules.stream().map(mapper::toVehiculeResponse).toList();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AgenceController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">autoloc-api</a> &gt; <a href="index.source.html" class="el_package">tn.esprit.autoloc.web.controller</a> &gt; <span class="el_source">AgenceController.java</span></div><h1>AgenceController.java</h1><pre class="source lang-java linenums">package tn.esprit.autoloc.web.controller;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.calcul.VehiculeOffre;
+import tn.esprit.autoloc.repository.AgenceVehiculesDto;
+import tn.esprit.autoloc.service.IAgenceEmployeService;
+import tn.esprit.autoloc.service.IAgenceRechercheService;
+import tn.esprit.autoloc.service.IAgenceService;
+import tn.esprit.autoloc.service.IAgenceSimulationService;
+import tn.esprit.autoloc.web.dto.AgenceRequest;
+import tn.esprit.autoloc.web.dto.AgenceResponse;
+import tn.esprit.autoloc.web.mapper.DtoMapper;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/agences&quot;)
+@RequiredArgsConstructor
+public class AgenceController {
+
+    private final IAgenceService agenceService;
+    private final IAgenceSimulationService simulationService;
+    private final IAgenceEmployeService agenceEmployeService;
+    private final IAgenceRechercheService rechercheService;
+    private final DtoMapper mapper;
+
+    @GetMapping
+    public List&lt;AgenceResponse&gt; findAll() {
+<span class="nc" id="L33">        return agenceService.findAll().stream().map(mapper::toAgenceResponse).toList();</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public AgenceResponse findById(@PathVariable Long id) {
+<span class="nc" id="L38">        return mapper.toAgenceResponse(agenceService.findById(id));</span>
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public AgenceResponse create(@RequestBody @Valid AgenceRequest request) {
+<span class="nc" id="L44">        return mapper.toAgenceResponse(agenceService.create(mapper.toEntity(request)));</span>
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    public AgenceResponse update(@PathVariable Long id, @RequestBody @Valid AgenceRequest request) {
+<span class="nc" id="L49">        return mapper.toAgenceResponse(agenceService.update(id, mapper.toEntity(request)));</span>
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteById(@PathVariable Long id) {
+<span class="nc" id="L55">        agenceService.deleteById(id);</span>
+<span class="nc" id="L56">    }</span>
+
+    // Chapitre 8 : GET /agences/2/simuler?jours=5&amp;offre=WEEKEND
+    @GetMapping(value = &quot;/{id}/simuler&quot;, produces = MediaType.TEXT_PLAIN_VALUE)
+    public String simuler(@PathVariable Long id,
+                          @RequestParam int jours,
+                          @RequestParam VehiculeOffre offre) {
+<span class="nc" id="L63">        return simulationService.simuler(id, jours, offre);</span>
+    }
+
+    // Chapitre 9 : mise a jour de l'agence avec une liste imbriquee d'employes
+    @PutMapping(&quot;/{id}/avec-employes&quot;)
+    public AgenceResponse updateAvecEmployes(@PathVariable Long id, @RequestBody @Valid AgenceRequest request) {
+<span class="nc" id="L69">        return mapper.toAgenceResponse(</span>
+<span class="nc" id="L70">                agenceEmployeService.updateAvecEmployes(id, mapper.toEntityAvecEmployes(request)));</span>
+    }
+
+    // Chapitre 11 : GET /agences/recherche/nom?nom=Agence Lac  (200, 404 ou 300)
+    @GetMapping(&quot;/recherche/nom&quot;)
+    public AgenceResponse findByNom(@RequestParam String nom) {
+<span class="fc" id="L76">        return mapper.toAgenceResponse(rechercheService.findByNom(nom));</span>
+    }
+
+    // Chapitre 11 : GET /agences/recherche/adresse?adresse=lac
+    @GetMapping(&quot;/recherche/adresse&quot;)
+    public List&lt;AgenceResponse&gt; findByAdresse(@RequestParam String adresse) {
+<span class="fc" id="L82">        return rechercheService.findByAdresse(adresse).stream().map(mapper::toAgenceResponse).toList();</span>
+    }
+
+    // Chapitre 11 : GET /agences/nb-vehicules
+    @GetMapping(&quot;/nb-vehicules&quot;)
+    public List&lt;AgenceVehiculesDto&gt; findAllWithNbVehicules() {
+<span class="fc" id="L88">        return rechercheService.findAllWithNbVehicules();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

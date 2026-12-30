@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ContratController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">autoloc-api</a> &gt; <a href="index.source.html" class="el_package">tn.esprit.autoloc.web.controller</a> &gt; <span class="el_source">ContratController.java</span></div><h1>ContratController.java</h1><pre class="source lang-java linenums">package tn.esprit.autoloc.web.controller;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.service.IContratService;
+import tn.esprit.autoloc.web.dto.ContratRequest;
+import tn.esprit.autoloc.web.dto.ContratResponse;
+import tn.esprit.autoloc.web.mapper.DtoMapper;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/contrats&quot;)
+@RequiredArgsConstructor
+@Tag(name = &quot;Contrats&quot;, description = &quot;Gestion : Contrats&quot;)
+public class ContratController {
+
+    private final IContratService contratService;
+    private final DtoMapper mapper;
+
+    @Operation(summary = &quot;Lister : Contrats&quot;)
+    @GetMapping
+    public List&lt;ContratResponse&gt; findAll() {
+<span class="nc" id="L28">        return contratService.findAll().stream().map(mapper::toContratResponse).toList();</span>
+    }
+
+    @Operation(summary = &quot;Consulter : Contrats&quot;)
+    @GetMapping(&quot;/{id}&quot;)
+    public ContratResponse findById(@PathVariable Long id) {
+<span class="nc" id="L34">        return mapper.toContratResponse(contratService.findById(id));</span>
+    }
+
+    @Operation(summary = &quot;Ajouter : Contrats&quot;)
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ContratResponse create(@RequestBody @Valid ContratRequest request) {
+<span class="nc" id="L41">        return mapper.toContratResponse(contratService.create(mapper.toEntity(request)));</span>
+    }
+
+    @Operation(summary = &quot;Modifier : Contrats&quot;)
+    @PutMapping(&quot;/{id}&quot;)
+    public ContratResponse update(@PathVariable Long id, @RequestBody @Valid ContratRequest request) {
+<span class="nc" id="L47">        return mapper.toContratResponse(contratService.update(id, mapper.toEntity(request)));</span>
+    }
+
+    @Operation(summary = &quot;Lister les contrats signes dans l'annee en cours&quot;)
+    @GetMapping(&quot;/annee-en-cours&quot;)
+    public List&lt;ContratResponse&gt; findSignesAnneeEnCours() {
+<span class="fc" id="L53">        return contratService.findSignesAnneeEnCours().stream().map(mapper::toContratResponse).toList();</span>
+    }
+
+    @Operation(summary = &quot;Supprimer : Contrats&quot;)
+    @DeleteMapping(&quot;/{id}&quot;)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteById(@PathVariable Long id) {
+<span class="nc" id="L60">        contratService.deleteById(id);</span>
+<span class="nc" id="L61">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

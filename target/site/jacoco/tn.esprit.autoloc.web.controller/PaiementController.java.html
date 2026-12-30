@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PaiementController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">autoloc-api</a> &gt; <a href="index.source.html" class="el_package">tn.esprit.autoloc.web.controller</a> &gt; <span class="el_source">PaiementController.java</span></div><h1>PaiementController.java</h1><pre class="source lang-java linenums">package tn.esprit.autoloc.web.controller;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.service.IPaiementService;
+import tn.esprit.autoloc.web.dto.PaiementResponse;
+import tn.esprit.autoloc.web.mapper.DtoMapper;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/paiements&quot;)
+@RequiredArgsConstructor
+@Tag(name = &quot;Paiements&quot;, description = &quot;Consultation des paiements (lecture seule)&quot;)
+public class PaiementController {
+
+    private final IPaiementService paiementService;
+    private final DtoMapper mapper;
+
+    @Operation(summary = &quot;Lister les paiements&quot;)
+    @GetMapping
+    public List&lt;PaiementResponse&gt; findAll() {
+<span class="nc" id="L25">        return paiementService.findAll().stream().map(mapper::toPaiementResponse).toList();</span>
+    }
+
+    @Operation(summary = &quot;Consulter un paiement&quot;)
+    @GetMapping(&quot;/{id}&quot;)
+    public PaiementResponse findById(@PathVariable Long id) {
+<span class="nc" id="L31">        return mapper.toPaiementResponse(paiementService.findById(id));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

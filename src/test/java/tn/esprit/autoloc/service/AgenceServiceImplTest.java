@@ -11,10 +11,12 @@ import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.domain.RoleEmploye;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.BusinessException;
+import tn.esprit.autoloc.exception.MultipleChoicesException;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.LogCapture;
 import tn.esprit.autoloc.io.AgenceLoggerReporter;
 import tn.esprit.autoloc.repository.AgenceEffectifDto;
+import tn.esprit.autoloc.repository.AgenceVehiculesDto;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 
 import java.util.List;
@@ -223,5 +225,49 @@ class AgenceServiceImplTest {
 
             assertEquals(List.of("Controle de l'effectif des agences"), logs.messages());
         }
+    }
+
+    // ---------- Chapitre 11 : recherches ----------
+
+    @Test
+    void findByNomReturnsUniqueAgence() {
+        Agence agence = valid();
+        when(repository.findByNom("Agence Lac")).thenReturn(List.of(agence));
+
+        assertSame(agence, service.findByNom("Agence Lac"));
+    }
+
+    @Test
+    void findByNomThrowsNotFoundWhenNoAgence() {
+        when(repository.findByNom("Inconnue")).thenReturn(List.of());
+
+        ResourceNotFoundException ex =
+                assertThrows(ResourceNotFoundException.class, () -> service.findByNom("Inconnue"));
+        assertEquals("Agence introuvable avec nom = 'Inconnue'", ex.getMessage());
+    }
+
+    @Test
+    void findByNomThrowsMultipleChoicesWhenSeveralAgences() {
+        when(repository.findByNom("Agence Lac")).thenReturn(List.of(valid(), valid()));
+
+        MultipleChoicesException ex =
+                assertThrows(MultipleChoicesException.class, () -> service.findByNom("Agence Lac"));
+        assertEquals("2 resultats Agence trouves avec nom = 'Agence Lac' : un seul etait attendu", ex.getMessage());
+    }
+
+    @Test
+    void findByAdresseDelegatesToContainingIgnoreCase() {
+        List<Agence> agences = List.of(valid());
+        when(repository.findByAdresseContainingIgnoreCase("lac")).thenReturn(agences);
+
+        assertSame(agences, service.findByAdresse("lac"));
+    }
+
+    @Test
+    void findAllWithNbVehiculesDelegatesToRepository() {
+        List<AgenceVehiculesDto> dtos = List.of(new AgenceVehiculesDto(1L, "Agence Lac", "Tunis", 2));
+        when(repository.findAllWithNbVehicules()).thenReturn(dtos);
+
+        assertSame(dtos, service.findAllWithNbVehicules());
     }
 }

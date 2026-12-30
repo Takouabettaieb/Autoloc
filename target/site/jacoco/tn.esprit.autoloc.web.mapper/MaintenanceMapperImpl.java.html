@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MaintenanceMapperImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">autoloc-api</a> &gt; <a href="index.source.html" class="el_package">tn.esprit.autoloc.web.mapper</a> &gt; <span class="el_source">MaintenanceMapperImpl.java</span></div><h1>MaintenanceMapperImpl.java</h1><pre class="source lang-java linenums">package tn.esprit.autoloc.web.mapper;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+import tn.esprit.autoloc.domain.Maintenance;
+import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.web.dto.MaintenanceResponse;
+
+@Generated(
+    value = &quot;org.mapstruct.ap.MappingProcessor&quot;,
+    date = &quot;2026-12-30T12:02:40+0100&quot;,
+    comments = &quot;version: 1.6.3, compiler: javac, environment: Java 17.0.18 (Microsoft)&quot;
+)
+@Component
+<span class="fc" id="L18">public class MaintenanceMapperImpl implements MaintenanceMapper {</span>
+
+    @Override
+    public MaintenanceResponse toResponse(Maintenance maintenance) {
+<span class="nc bnc" id="L22" title="All 2 branches missed.">        if ( maintenance == null ) {</span>
+<span class="nc" id="L23">            return null;</span>
+        }
+
+<span class="nc" id="L26">        Long idVehicule = null;</span>
+<span class="nc" id="L27">        Long idMaintenance = null;</span>
+<span class="nc" id="L28">        LocalDate dateDebut = null;</span>
+<span class="nc" id="L29">        LocalDate dateFin = null;</span>
+<span class="nc" id="L30">        String description = null;</span>
+
+<span class="nc" id="L32">        idVehicule = maintenanceVehiculeIdVehicule( maintenance );</span>
+<span class="nc" id="L33">        idMaintenance = maintenance.getIdMaintenance();</span>
+<span class="nc" id="L34">        dateDebut = maintenance.getDateDebut();</span>
+<span class="nc" id="L35">        dateFin = maintenance.getDateFin();</span>
+<span class="nc" id="L36">        description = maintenance.getDescription();</span>
+
+<span class="nc" id="L38">        MaintenanceResponse maintenanceResponse = new MaintenanceResponse( idMaintenance, dateDebut, dateFin, description, idVehicule );</span>
+
+<span class="nc" id="L40">        return maintenanceResponse;</span>
+    }
+
+    @Override
+    public List&lt;MaintenanceResponse&gt; toResponseList(List&lt;Maintenance&gt; maintenances) {
+<span class="nc bnc" id="L45" title="All 2 branches missed.">        if ( maintenances == null ) {</span>
+<span class="nc" id="L46">            return null;</span>
+        }
+
+<span class="nc" id="L49">        List&lt;MaintenanceResponse&gt; list = new ArrayList&lt;MaintenanceResponse&gt;( maintenances.size() );</span>
+<span class="nc bnc" id="L50" title="All 2 branches missed.">        for ( Maintenance maintenance : maintenances ) {</span>
+<span class="nc" id="L51">            list.add( toResponse( maintenance ) );</span>
+<span class="nc" id="L52">        }</span>
+
+<span class="nc" id="L54">        return list;</span>
+    }
+
+    private Long maintenanceVehiculeIdVehicule(Maintenance maintenance) {
+<span class="nc" id="L58">        Vehicule vehicule = maintenance.getVehicule();</span>
+<span class="nc bnc" id="L59" title="All 2 branches missed.">        if ( vehicule == null ) {</span>
+<span class="nc" id="L60">            return null;</span>
+        }
+<span class="nc" id="L62">        return vehicule.getIdVehicule();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

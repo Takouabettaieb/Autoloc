@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Agence.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">autoloc-api</a> &gt; <a href="index.source.html" class="el_package">tn.esprit.autoloc.domain</a> &gt; <span class="el_source">Agence.java</span></div><h1>Agence.java</h1><pre class="source lang-java linenums">package tn.esprit.autoloc.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor(access = lombok.AccessLevel.PACKAGE)
+@Builder
+public class Agence {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idAgence;
+
+    @Column(nullable = false, length = 100)
+    private String nom;
+
+    @Column(nullable = false, length = 50)
+    private String ville;
+
+    @Column(nullable = false, length = 200)
+    private String adresse;
+
+    @Column(length = 20)
+    private String telephone;
+
+    // Chapitre 9 : nombre d'employés
+    private int effectif;
+
+    // Les véhicules sont affichés, mais sans répéter l'agence dans chacun
+    @OneToMany(mappedBy = &quot;agence&quot;, cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+    @JsonIgnoreProperties(&quot;agence&quot;)
+    @Builder.Default
+    private List&lt;Vehicule&gt; vehicules = new ArrayList&lt;&gt;();
+
+    // Acceptés en entrée (JSON imbriqué), mais jamais affichés en sortie
+    @OneToMany(mappedBy = &quot;agence&quot;, fetch = FetchType.LAZY)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @Builder.Default
+    private List&lt;Employe&gt; employes = new ArrayList&lt;&gt;();
+
+    // Chapitre 9 : méthodes qui gardent la relation symétrique
+    public void addEmploye(Employe employe) {
+<span class="fc" id="L52">        employes.add(employe);</span>
+<span class="fc" id="L53">        employe.setAgence(this);</span>
+<span class="fc" id="L54">    }</span>
+
+    public void removeEmploye(Employe employe) {
+<span class="nc" id="L57">        employes.remove(employe);</span>
+<span class="nc" id="L58">        employe.setAgence(null);</span>
+<span class="nc" id="L59">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

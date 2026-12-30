@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(git status; git diff --stat; Get-ChildItem -Recurse src -File | ForEach-Object { $_.FullName.Replace\\(\\(Get-Location\\).Path + '\\\\', ''\\) }; Get-Content pom.xml)"
+    ]
+  }
+}

@@ -8,12 +8,14 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 import tn.esprit.autoloc.exception.BusinessException;
+import tn.esprit.autoloc.exception.MultipleChoicesException;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 
 import java.time.LocalDateTime;
@@ -29,6 +31,13 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleResourceNotFound(
             ResourceNotFoundException ex, HttpServletRequest request) {
         return reponse(HttpStatus.NOT_FOUND, ex.getMessage(), request);
+    }
+
+    // Chapitre 11 : plusieurs resultats la ou un seul etait attendu
+    @ExceptionHandler(MultipleChoicesException.class)
+    public ResponseEntity<ErrorResponse> handleMultipleChoices(
+            MultipleChoicesException ex, HttpServletRequest request) {
+        return reponse(HttpStatus.MULTIPLE_CHOICES, ex.getMessage(), request);
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
@@ -48,6 +57,12 @@ public class GlobalExceptionHandler {
             HttpMessageNotReadableException ex, HttpServletRequest request) {
         return reponse(HttpStatus.BAD_REQUEST,
                 "Corps de requete illisible : " + ex.getMostSpecificCause().getMessage(), request);
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<ErrorResponse> handleMissingParameter(
+            MissingServletRequestParameterException ex, HttpServletRequest request) {
+        return reponse(HttpStatus.BAD_REQUEST, "Parametre manquant : " + ex.getParameterName(), request);
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DtoMapper.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">autoloc-api</a> &gt; <a href="index.source.html" class="el_package">tn.esprit.autoloc.web.mapper</a> &gt; <span class="el_source">DtoMapper.java</span></div><h1>DtoMapper.java</h1><pre class="source lang-java linenums">package tn.esprit.autoloc.web.mapper;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.domain.Contrat;
+import tn.esprit.autoloc.domain.Employe;
+import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.Maintenance;
+import tn.esprit.autoloc.domain.Paiement;
+import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.service.IAgenceService;
+import tn.esprit.autoloc.service.IClientService;
+import tn.esprit.autoloc.service.IContratService;
+import tn.esprit.autoloc.service.IVehiculeService;
+import tn.esprit.autoloc.web.dto.*;
+
+import java.util.List;
+
+/**
+ * Conversion DTO &lt;-&gt; entite pour la couche web.
+ * Les entites JPA ne sortent jamais des controllers (regle Sonar java:S4684) et
+ * le client ne peut plus ecraser des champs internes (mass assignment).
+ * Les references (idAgence, idClient...) sont resolues via les services :
+ * un identifiant inconnu donne un 404 (ResourceNotFoundException).
+ */
+@Component
+@RequiredArgsConstructor
+public class DtoMapper {
+
+    private final IAgenceService agenceService;
+    private final IVehiculeService vehiculeService;
+    private final IClientService clientService;
+    private final IContratService contratService;
+
+    // ---------------- Agence ----------------
+
+    public Agence toEntity(AgenceRequest r) {
+<span class="nc" id="L41">        return Agence.builder()</span>
+<span class="nc" id="L42">                .nom(r.nom())</span>
+<span class="nc" id="L43">                .ville(r.ville())</span>
+<span class="nc" id="L44">                .adresse(r.adresse())</span>
+<span class="nc" id="L45">                .telephone(r.telephone())</span>
+<span class="nc" id="L46">                .build();</span>
+    }
+
+    /** Variante pour PUT /agences/{id}/avec-employes : reprend la liste d'employes imbriques. */
+    public Agence toEntityAvecEmployes(AgenceRequest r) {
+<span class="nc" id="L51">        Agence agence = toEntity(r);</span>
+<span class="nc bnc" id="L52" title="All 2 branches missed.">        if (r.employes() != null) {</span>
+<span class="nc bnc" id="L53" title="All 2 branches missed.">            for (AgenceEmployeRequest e : r.employes()) {</span>
+<span class="nc" id="L54">                agence.getEmployes().add(Employe.builder()</span>
+<span class="nc" id="L55">                        .nom(e.nom())</span>
+<span class="nc" id="L56">                        .prenom(e.prenom())</span>
+<span class="nc" id="L57">                        .role(e.role())</span>
+<span class="nc" id="L58">                        .build());</span>
+<span class="nc" id="L59">            }</span>
+        }
+<span class="nc" id="L61">        return agence;</span>
+    }
+
+    public AgenceSummary toAgenceSummary(Agence a) {
+<span class="fc" id="L65">        return new AgenceSummary(a.getIdAgence(), a.getNom(), a.getVille(),</span>
+<span class="fc" id="L66">                a.getAdresse(), a.getTelephone(), a.getEffectif());</span>
+    }
+
+    public AgenceResponse toAgenceResponse(Agence a) {
+<span class="fc" id="L70">        List&lt;VehiculeSummary&gt; vehicules = a.getVehicules().stream()</span>
+<span class="fc" id="L71">                .map(this::toVehiculeSummary)</span>
+<span class="fc" id="L72">                .toList();</span>
+<span class="fc" id="L73">        return new AgenceResponse(a.getIdAgence(), a.getNom(), a.getVille(),</span>
+<span class="fc" id="L74">                a.getAdresse(), a.getTelephone(), a.getEffectif(), vehicules);</span>
+    }
+
+    // ---------------- Vehicule ----------------
+
+    public Vehicule toEntity(VehiculeRequest r) {
+<span class="nc" id="L80">        return Vehicule.builder()</span>
+<span class="nc" id="L81">                .immatriculation(r.immatriculation())</span>
+<span class="nc" id="L82">                .marque(r.marque())</span>
+<span class="nc" id="L83">                .modele(r.modele())</span>
+<span class="nc" id="L84">                .categorie(r.categorie())</span>
+<span class="nc" id="L85">                .tarifJournalier(r.tarifJournalier())</span>
+<span class="nc" id="L86">                .statut(r.statut())</span>
+<span class="nc bnc" id="L87" title="All 2 branches missed.">                .agence(r.idAgence() == null ? null : agenceService.findById(r.idAgence()))</span>
+<span class="nc" id="L88">                .build();</span>
+    }
+
+    public VehiculeSummary toVehiculeSummary(Vehicule v) {
+<span class="nc" id="L92">        return new VehiculeSummary(v.getIdVehicule(), v.getImmatriculation(), v.getMarque(),</span>
+<span class="nc" id="L93">                v.getModele(), v.getCategorie(), v.getTarifJournalier(), v.getStatut(),</span>
+<span class="nc" id="L94">                toEquipementResponses(v.getEquipements()));</span>
+    }
+
+    public VehiculeResponse toVehiculeResponse(Vehicule v) {
+<span class="fc" id="L98">        return new VehiculeResponse(v.getIdVehicule(), v.getImmatriculation(), v.getMarque(),</span>
+<span class="fc" id="L99">                v.getModele(), v.getCategorie(), v.getTarifJournalier(), v.getStatut(),</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">                v.getAgence() == null ? null : toAgenceSummary(v.getAgence()),</span>
+<span class="fc" id="L101">                toEquipementResponses(v.getEquipements()));</span>
+    }
+
+    // ---------------- Equipement ----------------
+
+    public Equipement toEntity(EquipementRequest r) {
+<span class="nc" id="L107">        return Equipement.builder().libelle(r.libelle()).build();</span>
+    }
+
+    public EquipementResponse toEquipementResponse(Equipement e) {
+<span class="nc" id="L111">        return new EquipementResponse(e.getIdEquipement(), e.getLibelle());</span>
+    }
+
+    private List&lt;EquipementResponse&gt; toEquipementResponses(List&lt;Equipement&gt; equipements) {
+<span class="fc" id="L115">        return equipements.stream().map(this::toEquipementResponse).toList();</span>
+    }
+
+    // ---------------- Client ----------------
+
+    public Client toEntity(ClientRequest r) {
+<span class="nc" id="L121">        return Client.builder()</span>
+<span class="nc" id="L122">                .nom(r.nom())</span>
+<span class="nc" id="L123">                .prenom(r.prenom())</span>
+<span class="nc" id="L124">                .email(r.email())</span>
+<span class="nc" id="L125">                .telephone(r.telephone())</span>
+<span class="nc" id="L126">                .numPermis(r.numPermis())</span>
+<span class="nc" id="L127">                .dateInscription(r.dateInscription())</span>
+<span class="nc" id="L128">                .build();</span>
+    }
+
+    public ClientResponse toClientResponse(Client c) {
+<span class="nc" id="L132">        return new ClientResponse(c.getIdClient(), c.getNom(), c.getPrenom(), c.getEmail(),</span>
+<span class="nc" id="L133">                c.getTelephone(), c.getNumPermis(), c.getDateInscription());</span>
+    }
+
+    // ---------------- Contrat / Paiement ----------------
+
+    public Contrat toEntity(ContratRequest r) {
+<span class="nc" id="L139">        return Contrat.builder()</span>
+<span class="nc" id="L140">                .dateSignature(r.dateSignature())</span>
+<span class="nc" id="L141">                .montantTotal(r.montantTotal())</span>
+<span class="nc" id="L142">                .valide(r.valide())</span>
+<span class="nc" id="L143">                .build();</span>
+    }
+
+    public ContratResponse toContratResponse(Contrat c) {
+<span class="fc" id="L147">        List&lt;PaiementResponse&gt; paiements = c.getPaiements().stream()</span>
+<span class="fc" id="L148">                .map(this::toPaiementResponse)</span>
+<span class="fc" id="L149">                .toList();</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">        Long idReservation = c.getReservation() == null ? null : c.getReservation().getIdReservation();</span>
+<span class="fc" id="L151">        return new ContratResponse(c.getIdContrat(), c.getDateSignature(), c.getMontantTotal(),</span>
+<span class="fc" id="L152">                c.isValide(), idReservation, paiements);</span>
+    }
+
+    public PaiementResponse toPaiementResponse(Paiement p) {
+<span class="nc bnc" id="L156" title="All 2 branches missed.">        Long idContrat = p.getContrat() == null ? null : p.getContrat().getIdContrat();</span>
+<span class="nc" id="L157">        return new PaiementResponse(p.getIdPaiement(), p.getMontant(), p.getDatePaiement(),</span>
+<span class="nc" id="L158">                p.getModePaiement(), idContrat);</span>
+    }
+
+    // ---------------- Employe ----------------
+
+    public Employe toEntity(EmployeRequest r) {
+<span class="nc" id="L164">        return Employe.builder()</span>
+<span class="nc" id="L165">                .nom(r.nom())</span>
+<span class="nc" id="L166">                .prenom(r.prenom())</span>
+<span class="nc" id="L167">                .role(r.role())</span>
+<span class="nc bnc" id="L168" title="All 2 branches missed.">                .agence(r.idAgence() == null ? null : agenceService.findById(r.idAgence()))</span>
+<span class="nc" id="L169">                .build();</span>
+    }
+
+    public EmployeResponse toEmployeResponse(Employe e) {
+<span class="nc bnc" id="L173" title="All 2 branches missed.">        Long idAgence = e.getAgence() == null ? null : e.getAgence().getIdAgence();</span>
+<span class="nc" id="L174">        return new EmployeResponse(e.getIdEmploye(), e.getNom(), e.getPrenom(), e.getRole(), idAgence);</span>
+    }
+
+    // ---------------- Maintenance ----------------
+
+    public Maintenance toEntity(MaintenanceRequest r) {
+<span class="nc" id="L180">        return Maintenance.builder()</span>
+<span class="nc" id="L181">                .dateDebut(r.dateDebut())</span>
+<span class="nc" id="L182">                .dateFin(r.dateFin())</span>
+<span class="nc" id="L183">                .description(r.description())</span>
+<span class="nc bnc" id="L184" title="All 2 branches missed.">                .vehicule(r.idVehicule() == null ? null : vehiculeService.findById(r.idVehicule()))</span>
+<span class="nc" id="L185">                .build();</span>
+    }
+
+    public MaintenanceResponse toMaintenanceResponse(Maintenance m) {
+<span class="nc bnc" id="L189" title="All 2 branches missed.">        Long idVehicule = m.getVehicule() == null ? null : m.getVehicule().getIdVehicule();</span>
+<span class="nc" id="L190">        return new MaintenanceResponse(m.getIdMaintenance(), m.getDateDebut(), m.getDateFin(),</span>
+<span class="nc" id="L191">                m.getDescription(), idVehicule);</span>
+    }
+
+    // ---------------- Reservation ----------------
+
+    public Reservation toEntity(ReservationRequest r) {
+<span class="nc" id="L197">        return Reservation.builder()</span>
+<span class="nc" id="L198">                .dateDebut(r.dateDebut())</span>
+<span class="nc" id="L199">                .dateFin(r.dateFin())</span>
+<span class="nc" id="L200">                .statut(r.statut())</span>
+<span class="nc bnc" id="L201" title="All 2 branches missed.">                .client(r.idClient() == null ? null : clientService.findById(r.idClient()))</span>
+<span class="nc bnc" id="L202" title="All 2 branches missed.">                .vehicule(r.idVehicule() == null ? null : vehiculeService.findById(r.idVehicule()))</span>
+<span class="nc bnc" id="L203" title="All 2 branches missed.">                .contrat(r.idContrat() == null ? null : contratService.findById(r.idContrat()))</span>
+<span class="nc" id="L204">                .build();</span>
+    }
+
+    public ReservationResponse toReservationResponse(Reservation r) {
+<span class="nc" id="L208">        return new ReservationResponse(r.getIdReservation(), r.getDateDebut(), r.getDateFin(),</span>
+<span class="nc" id="L209">                r.getStatut(),</span>
+<span class="nc bnc" id="L210" title="All 2 branches missed.">                r.getClient() == null ? null : r.getClient().getIdClient(),</span>
+<span class="nc bnc" id="L211" title="All 2 branches missed.">                r.getVehicule() == null ? null : r.getVehicule().getIdVehicule(),</span>
+<span class="nc bnc" id="L212" title="All 2 branches missed.">                r.getContrat() == null ? null : r.getContrat().getIdContrat());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

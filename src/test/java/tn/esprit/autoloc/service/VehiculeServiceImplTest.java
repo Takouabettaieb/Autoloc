@@ -21,6 +21,10 @@ import tn.esprit.autoloc.repository.IEquipementRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -251,5 +255,71 @@ class VehiculeServiceImplTest {
         ResourceNotFoundException ex =
                 assertThrows(ResourceNotFoundException.class, () -> service.affecterEquipement(1L, 99L));
         assertEquals("Equipement introuvable : 99", ex.getMessage());
+    }
+
+    // ---------- Chapitre 11 ----------
+
+    @Test
+    void findByTarifMinDelegatesToKeywordMethod() {
+        List<Vehicule> vehicules = List.of(valid());
+        BigDecimal tarif = new BigDecimal("80");
+        when(repository.findByTarifJournalierGreaterThanEqualOrderByTarifJournalierDesc(tarif)).thenReturn(vehicules);
+
+        assertSame(vehicules, service.findByTarifMin(tarif));
+    }
+
+    @Test
+    void findByImmatriculationReturnsVehicule() {
+        Vehicule v = valid();
+        when(repository.rechercherParImmatriculation("1234TU100")).thenReturn(Optional.of(v));
+
+        assertSame(v, service.findByImmatriculation("1234TU100"));
+    }
+
+    @Test
+    void findByImmatriculationThrowsWhenMissing() {
+        when(repository.rechercherParImmatriculation("0000TU0")).thenReturn(Optional.empty());
+
+        ResourceNotFoundException ex =
+                assertThrows(ResourceNotFoundException.class, () -> service.findByImmatriculation("0000TU0"));
+        assertEquals("Vehicule introuvable avec immatriculation = '0000TU0'", ex.getMessage());
+    }
+
+    @Test
+    void findByEffectifAgenceMinDelegatesToRepository() {
+        List<Vehicule> vehicules = List.of(valid());
+        when(repository.rechercherParEffectifAgenceMin(3)).thenReturn(vehicules);
+
+        assertSame(vehicules, service.findByEffectifAgenceMin(3));
+    }
+
+    @Test
+    void findAllMarquesDelegatesToRepository() {
+        when(repository.findAllMarques()).thenReturn(List.of("Isuzu", "Toyota"));
+
+        assertEquals(List.of("Isuzu", "Toyota"), service.findAllMarques());
+    }
+
+    @Test
+    void findTarifSuperieurMoyenneDelegatesToRepository() {
+        List<Vehicule> vehicules = List.of(valid());
+        when(repository.rechercherTarifSuperieurMoyenne()).thenReturn(vehicules);
+
+        assertSame(vehicules, service.findTarifSuperieurMoyenne());
+    }
+
+    @Test
+    void ajouterVehiculeParDefautUsesCurrentDateInImmatriculation() {
+        when(repository.save(any(Vehicule.class))).thenAnswer(inv -> inv.getArgument(0));
+        String aujourdhui = LocalDate.now(ZoneId.of("Africa/Tunis")).format(DateTimeFormatter.BASIC_ISO_DATE);
+
+        Vehicule result = service.ajouterVehiculeParDefaut();
+
+        assertTrue(result.getImmatriculation().matches("DEF\\d{14}"), result.getImmatriculation());
+        assertTrue(result.getImmatriculation().startsWith("DEF" + aujourdhui), result.getImmatriculation());
+        assertEquals(StatutVehicule.DISPONIBLE, result.getStatut());
+        assertEquals(new BigDecimal("50.00"), result.getTarifJournalier());
+        assertNull(result.getAgence());
+        assertTrue(service.check(result, true));
     }
 }

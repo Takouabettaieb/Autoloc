@@ -6,7 +6,9 @@ import tn.esprit.autoloc.Utils;
 import tn.esprit.autoloc.calcul.IOffreStrategy;
 import tn.esprit.autoloc.calcul.VehiculeOffre;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.BusinessException;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
@@ -14,11 +16,22 @@ import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IEquipementRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Map;
 
 @Service
 public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> implements IVehiculeService {
 
+    static final String PREFIXE_DEFAUT = "DEF";
+    static final BigDecimal TARIF_DEFAUT = new BigDecimal("50.00");
+    private static final ZoneId ZONE = ZoneId.of("Africa/Tunis");
+    private static final DateTimeFormatter FORMAT_DATE = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
+
+    private final IVehiculeRepository vehiculeRepository;
     private final IAgenceRepository agenceRepository;
     private final IEquipementRepository equipementRepository;
     // Spring injecte tous les beans IOffreStrategy : cle = nom du bean (standard, weekend, longueDuree)
@@ -29,6 +42,7 @@ public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> impl
                                IEquipementRepository equipementRepository,
                                Map<String, IOffreStrategy> strategies) {
         super(repository);
+        this.vehiculeRepository = repository;
         this.agenceRepository = agenceRepository;
         this.equipementRepository = equipementRepository;
         this.strategies = strategies;
@@ -112,5 +126,50 @@ public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> impl
             vehicule.getEquipements().add(equipement);   // cote inverse (coherence en memoire)
         }
         return vehicule;
+    }
+
+    // ---------- Chapitre 11 : JPA Keywords ----------
+
+    @Override
+    public List<Vehicule> findByTarifMin(BigDecimal tarifMin) {
+        return vehiculeRepository.findByTarifJournalierGreaterThanEqualOrderByTarifJournalierDesc(tarifMin);
+    }
+
+    // ---------- Chapitre 11 : JPQL ----------
+
+    @Override
+    public Vehicule findByImmatriculation(String immatriculation) {
+        return vehiculeRepository.rechercherParImmatriculation(immatriculation)
+                .orElseThrow(() -> new ResourceNotFoundException(getEntityName(), "immatriculation", immatriculation));
+    }
+
+    @Override
+    public List<Vehicule> findByEffectifAgenceMin(int effectifMin) {
+        return vehiculeRepository.rechercherParEffectifAgenceMin(effectifMin);
+    }
+
+    @Override
+    public List<String> findAllMarques() {
+        return vehiculeRepository.findAllMarques();
+    }
+
+    @Override
+    public List<Vehicule> findTarifSuperieurMoyenne() {
+        return vehiculeRepository.rechercherTarifSuperieurMoyenne();
+    }
+
+    @Override
+    public Vehicule ajouterVehiculeParDefaut() {
+        // ex. DEF20261209143005 : la date et l'heure en cours rendent l'immatriculation unique
+        String immatriculation = PREFIXE_DEFAUT + LocalDateTime.now(ZONE).format(FORMAT_DATE);
+        Vehicule vehicule = Vehicule.builder()
+                .immatriculation(immatriculation)
+                .marque("Defaut")
+                .modele("Standard")
+                .categorie(CategorieVehicule.CITADINE)
+                .tarifJournalier(TARIF_DEFAUT)
+                .statut(StatutVehicule.DISPONIBLE)
+                .build();
+        return create(vehicule);
     }
 }

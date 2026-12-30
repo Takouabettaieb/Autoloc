@@ -47,6 +47,12 @@ public class ContratController {
         return mapper.toContratResponse(contratService.update(id, mapper.toEntity(request)));
     }
 
+    @Operation(summary = "Lister les contrats signes dans l'annee en cours")
+    @GetMapping("/annee-en-cours")
+    public List<ContratResponse> findSignesAnneeEnCours() {
+        return contratService.findSignesAnneeEnCours().stream().map(mapper::toContratResponse).toList();
+    }
+
     @Operation(summary = "Supprimer : Contrats")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)

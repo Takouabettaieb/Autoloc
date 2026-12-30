@@ -8,19 +8,23 @@ import tn.esprit.autoloc.calcul.VehiculeOffre;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.exception.MultipleChoicesException;
+import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.io.AgenceReporterFactory;
 import tn.esprit.autoloc.io.IAgenceReporter;
 import tn.esprit.autoloc.io.ReportBehavior;
 import tn.esprit.autoloc.io.ReportType;
 import tn.esprit.autoloc.repository.AgenceEffectifDto;
+import tn.esprit.autoloc.repository.AgenceVehiculesDto;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 
+import java.util.List;
 import java.util.Locale;
 
 @Service
 @Primary
 public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long>
-        implements IAgenceService, IAgenceSimulationService, IAgenceEmployeService {
+        implements IAgenceService, IAgenceSimulationService, IAgenceEmployeService, IAgenceRechercheService {
 
     private final IAgenceRepository agenceRepository;
     private final IVehiculeService vehiculeService;
@@ -113,5 +117,29 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long>
                 reporter.putEffectif(agence.messageIncoherence());
             }
         }
+    }
+
+    // ---------- Chapitre 11 : recherches ----------
+
+    @Override
+    public Agence findByNom(String nom) {
+        List<Agence> agences = agenceRepository.findByNom(nom);
+        if (agences.isEmpty()) {
+            throw new ResourceNotFoundException(getEntityName(), "nom", nom);
+        }
+        if (agences.size() > 1) {
+            throw new MultipleChoicesException(getEntityName(), "nom", nom, agences.size());
+        }
+        return agences.get(0);
+    }
+
+    @Override
+    public List<Agence> findByAdresse(String partieAdresse) {
+        return agenceRepository.findByAdresseContainingIgnoreCase(partieAdresse);
+    }
+
+    @Override
+    public List<AgenceVehiculesDto> findAllWithNbVehicules() {
+        return agenceRepository.findAllWithNbVehicules();
     }
 }
